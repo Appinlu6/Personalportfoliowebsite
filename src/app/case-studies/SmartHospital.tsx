@@ -12,6 +12,15 @@ const HOSPITAL = "The People's Hospital of Nanshan District, Shenzhen (Huazhong 
 const PRESS_2018_URL = 'https://www.chinanews.com.cn/m/jk/2018/03-26/8476447.shtml';
 const PRESS_2020_URL = 'https://www.hit180.com/42665.html';
 
+const story = [
+  'In 2018, I visited Shenzhen Nanshan Hospital for the first time with my design lead and our product director. We sat down with the heads of several clinical departments, the head of IT and the hospital’s vice president to discuss the Smart Hospital platform.',
+  'At the time, I worked on visual, UI and 3D design in Tencent’s healthcare division. On an earlier healthcare service design project, I’d taken the initiative to work directly with the hospital, follow up with patients and talk to doctors and department heads. That gave me some experience in user research. This time, the team wanted to build a 3D data visualization platform. My skills were a good fit, and I was chosen as the lead designer.',
+  'When I took on the project, I felt a little like I’d been thrown in at the deep end. It was a pilot our division had agreed on with the hospital, and resources were tight. There were just six of us across product and design. We couldn’t get any developers assigned to the project, so if we wanted to build it, we’d have to write the code ourselves.',
+  'I’ve never minded that kind of challenge. If anything, the harder it gets, the more motivated I am. For me at the time, it was a rare opportunity.',
+  'We started wondering: once the data was in one place, what could give the president a clearer picture of how the whole hospital was running, beyond the usual reports and charts on a SaaS dashboard?',
+  'I took a shortcut and built it with a game engine. I defined how the 2D interface should scale across large displays of different sizes and implemented those rules myself. I also had to figure out how to display the GIS data in the engine and how to match the camera angles in Unreal Engine 4 after importing the model of the hospital’s main campus from Cinema 4D.',
+];
+
 const metadata = [
   { label: 'Type', value: 'Hospital operations platform' },
   { label: 'Duration', value: '2018-2019' },
@@ -298,9 +307,11 @@ export function SmartHospital() {
             <h1 className="text-[clamp(3.9rem,7vw,6.7rem)] font-semibold leading-[0.9] tracking-[-0.06em] text-[var(--sh-text)]">
               Smart Hospital
             </h1>
-            <p className="mt-6 text-pretty text-lg leading-8 text-[var(--sh-muted)]">
-              I led this platform from 0 to 1: hospital interviews, product architecture, interaction design, the build in Unreal Engine and front-end code, then private deployment, maintenance documentation, and the delivery process. It lets hospital leaders see what is happening in the hospital in real time, and why, across 140+ data dimensions.
-            </p>
+            <div className="mx-auto mt-4 w-full space-y-2.5 text-pretty text-[0.9375rem] font-normal tracking-[-0.01em] text-[#4c596e] sm:text-base lg:mt-5 [&_p]:!leading-[1.58]">
+              {story.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
           </motion.div>
 
           <motion.div

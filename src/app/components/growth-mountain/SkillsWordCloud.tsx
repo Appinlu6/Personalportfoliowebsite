@@ -376,7 +376,7 @@ export function SkillsWordCloud({ className = '' }: { className?: string }) {
                   type="button"
                   aria-label={`${label}, ${word.weight} ${isCN ? '个项目' : word.weight === 1 ? 'project' : 'projects'}`}
                   aria-pressed={pinned?.kind === 'word' && pinned.id === word.id}
-                  className={`absolute flex select-none items-center justify-center whitespace-nowrap rounded-full font-medium leading-none outline-none transition-[opacity,transform,box-shadow,background-color] duration-200 ease-out focus-visible:ring-2 focus-visible:ring-neutral-900/25 ${
+                  className={`absolute flex select-none items-center justify-center whitespace-nowrap rounded-full border border-neutral-200 font-medium leading-none outline-none transition-[opacity,transform,box-shadow,background-color] duration-200 ease-out focus-visible:ring-2 focus-visible:ring-neutral-900/25 ${
                     draggingId === word.id ? 'cursor-grabbing' : 'cursor-grab'
                   }`}
                   style={{
@@ -391,7 +391,7 @@ export function SkillsWordCloud({ className = '' }: { className?: string }) {
                     backgroundImage: 'linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(244,244,246,0.6) 100%)',
                     backdropFilter: 'blur(14px) saturate(180%)',
                     WebkitBackdropFilter: 'blur(14px) saturate(180%)',
-                    boxShadow: focused ? '0 6px 12px -4px rgba(0,0,0,0.12)' : '0 4px 9px -4px rgba(0,0,0,0.08)',
+                    boxShadow: focused ? '0 6px 12px -4px rgba(40, 89, 166, 0.18)' : '0 4px 9px -4px rgba(40, 89, 166, 0.12)',
                     opacity: related ? 1 : 0.2,
                     transform: focused ? 'translateY(-2px) scale(1.04)' : undefined,
                     zIndex: focused || draggingId === word.id ? 1 : undefined,

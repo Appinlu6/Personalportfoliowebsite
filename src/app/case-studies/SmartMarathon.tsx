@@ -11,6 +11,14 @@ const SLUG = 'tencent-micision-smart-marathon';
 const ASSETS = '/smart-marathon';
 const NEWS_URL = 'https://baijiahao.baidu.com/s?id=1631502413485477426&wfr=spider&for=pc';
 
+const story = [
+  'In 2019, I led product and design for the Smart Marathon race command platform at Tencent’s healthcare division. It was my first time bringing data from wearables onto the command center screen at a major sporting event.',
+  'We had less than a month. I led the team in mapping out the product architecture, the data we needed to track and how the race command staff worked. Together, we had to get the platform ready before the race.',
+  'Before the race, I went to Yangzhou to test battery life and GPS accuracy with the team behind the official race wristbands. What I remember most is riding an electric scooter along the entire course together, logging both the position reported by the wristband and the one shown on the command center screen as we went.',
+  'One detail I especially liked about the data visualization was how I represented people on the map. I used different particle colors to distinguish runners, referees and other groups. Each particle seemed to breathe, pulsing once every time the corresponding wristband sent an update.',
+  'The platform worked well on race day. I still remember a runner triggering a heart rate alert at the 7.4 km mark. The command center staff used the map on the big screen to find the nearest ambulance and called the crew to send them to the runner.',
+];
+
 const metadata = [
   { label: 'Type', value: 'Race command platform' },
   { label: 'Duration', value: 'January-April 2019' },
@@ -121,27 +129,29 @@ const runnerGroups = [
 
 const emergencyFlow = [
   { title: 'Detect', copy: 'A wristband reports an abnormal reading.' },
-  { title: 'Locate', copy: "An alarm spreads out from the runner's position on the map." },
-  { title: 'Assess', copy: "Click the alarm to see the runner's details." },
-  { title: 'Dispatch', copy: 'Send help from the nearest first-aid station or ambulance.' },
+  { title: 'Locate', copy: "An alert area lights up around the runner’s location." },
+  { title: 'Assess', copy: "Click the highlighted area to see the runner’s details." },
+  { title: 'Dispatch', copy: 'Staff call the nearest first-aid team or ambulance by phone.' },
 ];
 
 const fieldCalibration = [
   {
-    title: 'Location accuracy',
-    copy: 'Checked whether the GIS positions reported by each wristband matched where runners actually were on the course.',
+    src: `${ASSETS}/wristband-battery.webp`,
+    title: 'Battery life at two update rates',
+    copy: 'Every 20 seconds, the battery lasted about 8.5 hours. Every 5 seconds, it lasted about 3 hours. The wristbands had to stay on from 6 a.m. until the course was clear.',
+    alt: 'Battery life with 20-second and 5-second uploads',
   },
   {
-    title: 'Sampling frequency',
-    copy: 'Tested how often wristbands should collect and send data so the command screen stayed current.',
+    src: `${ASSETS}/wristband-schedule.webp`,
+    title: 'When to send more updates',
+    copy: 'At 6 a.m. we only needed a headcount. At 7 we checked whether runners were in position. We switched to frequent updates at 7:55, then reduced the rate after 10 as crews cleared the course.',
+    alt: 'Four upload phases from wristband activation to course clearance',
   },
   {
-    title: 'Battery life',
-    copy: 'Measured whether the battery could last the full race at each collection and upload rate.',
-  },
-  {
-    title: 'Alert rules',
-    copy: 'Reviewed abnormal readings with the event team to separate false alarms from genuine health risks.',
+    src: `${ASSETS}/location-alignment.webp`,
+    title: 'Aligning positions on the map',
+    copy: 'We used fixed service points as reference locations and converted the wristband and ambulance coordinates to the same map system. We then checked the positions against the route on site.',
+    alt: 'Wristband and ambulance markers before and after alignment with a fixed service point',
   },
 ];
 
@@ -287,9 +297,11 @@ export function SmartMarathon() {
             <h1 className="text-[clamp(3.6rem,7vw,6.6rem)] font-semibold leading-[0.9] tracking-[-0.06em] text-[var(--sm-text)]">
               Smart Marathon
             </h1>
-            <p className="mt-6 text-pretty text-lg leading-8 text-[var(--sm-muted)]">
-              I led product and design for a race command platform that put runners, ambulances, and first-aid stations on one 3D map of Yangzhou, used live at the 2019 Yangzhou International Half Marathon.
-            </p>
+            <div className="mx-auto mt-4 w-full space-y-2.5 text-pretty text-[0.9375rem] font-normal tracking-[-0.01em] text-[#405c50] sm:text-base lg:mt-5 [&_p]:!leading-[1.58]">
+              {story.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
           </motion.div>
 
           <motion.div
@@ -519,7 +531,7 @@ export function SmartMarathon() {
               <Figure src={`${ASSETS}/alarm-2.gif`} alt="Runner details and nearby medical resources during an alarm" frameClassName="aspect-[370/259]" />
             </div>
             <p className="mt-3 text-pretty text-sm leading-6 text-[var(--sm-muted)]">
-              The alarm spreads out from the runner. From there, the commander opens the runner's details and dispatches the nearest station or ambulance on the map.
+              Everyone in the command center could see the alert and the live GPS positions of the ambulances on the same screen. Staff could click the highlighted area to check the runner’s details, then call the nearest ambulance.
             </p>
           </Reveal>
         </section>
@@ -530,29 +542,22 @@ export function SmartMarathon() {
               Calibrating real hardware on site
             </SectionHeading>
           </Reveal>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="divide-y divide-[var(--sm-line)]">
             {fieldCalibration.map((item) => (
-              <Reveal key={item.title}>
-                <article className="h-full rounded-2xl border border-[var(--sm-line)] bg-[var(--sm-surface)] p-6">
-                  <h3 className="text-lg font-medium tracking-[-0.015em] text-[var(--sm-text)]">{item.title}</h3>
-                  <p className="mt-3 text-pretty text-sm leading-6 text-[var(--sm-muted)]">{item.copy}</p>
-                </article>
+              <Reveal key={item.src} className="grid items-center gap-5 py-7 first:pt-0 md:grid-cols-12 md:gap-8 lg:gap-12">
+                <Figure src={item.src} alt={item.alt} className="md:col-span-7" />
+                <div className="md:col-span-5">
+                  <h3 className="text-xl font-medium tracking-[-0.025em] text-[var(--sm-text)] md:text-2xl">{item.title}</h3>
+                  <p className="mt-3 text-pretty text-base leading-7 text-[#405c50]">{item.copy}</p>
+                </div>
               </Reveal>
             ))}
           </div>
-          <Reveal className="mt-6 grid gap-5 md:grid-cols-2">
-            <div className="rounded-2xl bg-[var(--sm-accent)] p-7 text-[#f5fbf7] md:p-8">
-              <p className="text-sm font-medium text-[#cfe6d7]">Outcome</p>
-              <p className="mt-3 text-pretty text-xl font-medium leading-snug tracking-[-0.02em]">
-                A collection and upload schedule that kept the data fresh while letting every wristband last the whole race.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-[var(--sm-line)] bg-[var(--sm-surface)] p-7 md:p-8">
-              <p className="text-sm font-medium text-[var(--sm-accent)]">Alert logic</p>
-              <p className="mt-3 text-pretty text-xl font-medium leading-snug tracking-[-0.02em] text-[var(--sm-text)]">
-                Only confirmed abnormal signals reached the command screen, so supervisors could tell the medical team at a given kilometer exactly which runner needed help.
-              </p>
-            </div>
+          <Reveal className="border-t border-[var(--sm-line)] pt-6">
+            <h3 className="text-xl font-medium tracking-[-0.02em] text-[var(--sm-text)]">Alert rules</h3>
+            <p className="mt-3 text-pretty text-base leading-7 text-[#405c50]">
+              We reviewed unusual readings with the race team to identify false alarms. Only confirmed alerts appeared on the command screen, with the runner’s number and location.
+            </p>
           </Reveal>
         </section>
 
@@ -575,7 +580,7 @@ export function SmartMarathon() {
             <Figure
               src={`${ASSETS}/race-day-8km.webp`}
               alt="A staff member on the phone at the command desk"
-              caption="During the race, the platform flagged a runner at 8 km with an abnormal heart rate. Staff called a nearby ambulance to help."
+              caption="During the race, a heart rate alert lit up on the map at the 7.4 km mark. Staff used the live GPS positions to identify the nearest ambulance and called the crew."
               frameClassName="aspect-[865/545] bg-[var(--sm-surface)]"
             />
             <Figure

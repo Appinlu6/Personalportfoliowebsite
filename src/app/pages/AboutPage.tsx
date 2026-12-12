@@ -109,7 +109,7 @@ export function AboutPage() {
             <h2 className="font-semibold font-['Work_Sans']" style={{ fontSize: '28px' }}>{isCN ? '工作经历' : 'Work Experience'}</h2>
           </motion.div>
           <div className="flex-1 space-y-4 md:space-y-5">
-            <ResumeEntry date={isCN ? '2026 年 10 月 至今' : 'Oct 2026 – Now'} logoSrc={yianLogo} logoAlt={isCN ? '深圳熠安可创智能技术有限公司' : "Shenzhen Yi'an Kechuang Intelligent Technology Co., Ltd."}>
+            <ResumeEntry date={isCN ? '2026 年 10 – 12 月' : 'Oct – Dec 2026'} logoSrc={yianLogo} logoAlt={isCN ? '深圳熠安可创智能技术有限公司' : "Shenzhen Yi'an Kechuang Intelligent Technology Co., Ltd."}>
               <p style={{ fontSize: '1.1rem', fontFamily: "'Work Sans', sans-serif", fontWeight: 600 }} className="mb-0.5">
                 {isCN ? '深圳熠安可创智能技术有限公司' : "Shenzhen Yi'an Kechuang Intelligent Technology Co., Ltd."}
               </p>

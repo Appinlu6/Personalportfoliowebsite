@@ -258,8 +258,18 @@ export const smartHospitalTranslations: TranslationMap = {
   'Smart Hospital V1.0, product demo at the pilot hospital (2:53).': '智慧医院运营管理系统 V1.0，试点医院产品演示（2 分 53 秒）。',
   'Tencent Micision': '腾讯觅决',
   'Smart Hospital': '智慧医院',
-  'I led this platform from 0 to 1: hospital interviews, product architecture, interaction design, the build in Unreal Engine and front-end code, then private deployment, maintenance documentation, and the delivery process. It lets hospital leaders see what is happening in the hospital in real time, and why, across 140+ data dimensions.':
-    '在这个项目中，我从院内访谈、产品架构搭建，到交互设计，用 UE 引擎+前端开发，再到私有化部署、设定维护文档和交付流程。完整主导了这个平台从 0 到 1 的实现，让医院管理者在 140 多个数据维度上看清医院实时发生了什么、为什么发生。',
+  'In 2018, I visited Shenzhen Nanshan Hospital for the first time with my design lead and our product director. We sat down with the heads of several clinical departments, the head of IT and the hospital’s vice president to discuss the Smart Hospital platform.':
+    '2018 年，我第一次跟着设计组长和产品总监来到深圳南山医院，和医院的科室主任、信息科主任以及副院长坐下来，聊智慧医院平台这个项目。',
+  'At the time, I worked on visual, UI and 3D design in Tencent’s healthcare division. On an earlier healthcare service design project, I’d taken the initiative to work directly with the hospital, follow up with patients and talk to doctors and department heads. That gave me some experience in user research. This time, the team wanted to build a 3D data visualization platform. My skills were a good fit, and I was chosen as the lead designer.':
+    '当时我在腾讯医疗健康事业部的设计组，主要负责视觉、UI 和 3D 设计。之前做医疗服务设计时，我会主动和医院对接，随访病人，也和医生、科室主任聊，积累了一些用户调研经验。正好这次团队想做一个 3D 数据可视化平台，我的能力和项目的需求比较匹配，就被选进来做了主力设计。',
+  'When I took on the project, I felt a little like I’d been thrown in at the deep end. It was a pilot our division had agreed on with the hospital, and resources were tight. There were just six of us across product and design. We couldn’t get any developers assigned to the project, so if we wanted to build it, we’d have to write the code ourselves.':
+    '说起来，接下这个项目，我当时有点临危受命的感觉。这是我们事业部和医院谈下来的一个试点项目，投入的资源不多，产品和设计团队加起来只有六个人。我们又申请不到开发资源，真要把这个平台做出来，开发这部分也得我们自己承担。',
+  'I’ve never minded that kind of challenge. If anything, the harder it gets, the more motivated I am. For me at the time, it was a rare opportunity.':
+    '我倒是不抗拒这种有挑战的事，反而越有挑战，越有动力。对当时的我来说，这是个很难得的机会。',
+  'We started wondering: once the data was in one place, what could give the president a clearer picture of how the whole hospital was running, beyond the usual reports and charts on a SaaS dashboard?':
+    '我们当时就在想，数据整合到一起之后，除了传统 SaaS 平台上常见的报表和图表，还有什么方式能让院长更直观地了解整个医院的运营情况？',
+  'I took a shortcut and built it with a game engine. I defined how the 2D interface should scale across large displays of different sizes and implemented those rules myself. I also had to figure out how to display the GIS data in the engine and how to match the camera angles in Unreal Engine 4 after importing the model of the hospital’s main campus from Cinema 4D.':
+    '我选了一个比较取巧的办法，用游戏引擎来实现。我给前端的 2D 界面制定了适配不同尺寸大屏的规则，也动手做了适配。GIS 数据接入后如何在引擎里呈现，在 C4D 里建好的医院主院区模型，导入 UE4 后，摄像机的视角怎么匹配，这些都得自己去摸索。',
   'Project overview video': '项目概览视频',
   '16:9 video showing the product, navigation, and hospital scenarios': '16:9 视频，展示产品、浏览路径与医院应用场景',
   'Video will be added when the final source file is available.': '最终视频素材确认后补充。',
@@ -524,8 +534,8 @@ export const smartMarathonTranslations: TranslationMap = {
   'Live validation and contribution': '现场验证与成果',
   'The platform launched at the Yangzhou Marathon in April 2019 and was used by the live event command team.':
     '平台于 2019 年 4 月在扬州马拉松上线，并由现场赛事指挥团队实际使用。',
-  'During the race, the platform flagged an abnormal heart rate at the 8-kilometer mark.':
-    '比赛期间，平台在 8 公里处识别到一名跑者心率异常。',
+  'During the race, the platform flagged an abnormal heart rate at the 7.4 km mark.':
+    '比赛期间，平台在 7.4 公里处识别到一名跑者心率异常。',
   'Staff used the location information to contact a nearby ambulance for assistance.':
     '工作人员根据定位信息联系了附近救护车前往协助。',
   'Competition supervision site': '赛事督导现场',
@@ -563,26 +573,38 @@ export const smartMarathonTranslations: TranslationMap = {
   'Calibrating real hardware on site': '现场联调真实硬件',
   'This was my first project using smart-hardware data in a live event. Before race day, I worked in Yangzhou with the official wristband team to test the data feeding the command screen.':
     '这是我第一次把智能硬件采集的数据用在真实赛事中。赛前，我亲自到扬州，与赛事官方的手环团队一起联调指挥大屏的数据。',
-  'Location accuracy': '定位准确性',
-  'Checked whether the GIS positions reported by each wristband matched where runners actually were on the course.':
-    '核对手环回传的 GIS 定位，是否与跑者在赛道上的真实位置一致。',
-  'Sampling frequency': '采集频率',
-  'Tested how often wristbands should collect and send data so the command screen stayed current.':
-    '测试手环采集和回传数据的频率，确保指挥大屏的数据足够及时。',
-  'Battery life': '电池续航',
-  'Measured whether the battery could last the full race at each collection and upload rate.':
-    '验证在不同采集与回传频率下，电池能否支撑跑完全程。',
+  'Battery life at two update rates':
+    '两种回传频率下的续航',
+  'Every 20 seconds, the battery lasted about 8.5 hours. Every 5 seconds, it lasted about 3 hours. The wristbands had to stay on from 6 a.m. until the course was clear.':
+    '每 20 秒回传一次，手环能用约 8.5 小时。每 5 秒回传一次，就只能用约 3 小时。手环从早上 6 点激活，要一直用到赛后清场。',
+  'Battery life with 20-second and 5-second uploads':
+    '手环每 20 秒和每 5 秒回传一次数据的续航测试对比',
+  'When to send more updates':
+    '分时段回传方案',
+  'At 6 a.m. we only needed a headcount. At 7 we checked whether runners were in position. We switched to frequent updates at 7:55, then reduced the rate after 10 as crews cleared the course.':
+    '6:00 开机激活、统计人数，7:00 提高回传频率，查看选手就位情况。7:55 切换到高频模式记录赛况，10:00 后再降低频率，配合清场。',
+  'Four upload phases from wristband activation to course clearance':
+    '从手环开机到赛后清场，四个阶段的回传频率',
+  'Aligning positions on the map':
+    '把不同设备的位置对齐',
+  'We used fixed service points as reference locations and converted the wristband and ambulance coordinates to the same map system. We then checked the positions against the route on site.':
+    '手环、救护车和服务点使用的坐标系不同。我们以固定服务点为参照，把手环和救护车的位置换算到同一套地图坐标系里，再沿着赛道实地核对。',
+  'Wristband and ambulance markers before and after alignment with a fixed service point':
+    '以固定服务点为参照，手环与救护车坐标对齐前后的对比',
   'Alert rules': '预警规则',
-  'Reviewed abnormal readings with the event team to separate false alarms from genuine health risks.':
-    '与赛事官方一起研究手环异常数据，区分误报和真正的健康风险。',
+  'We reviewed unusual readings with the race team to identify false alarms. Only confirmed alerts appeared on the command screen, with the runner’s number and location.':
+    '我们和赛事团队一起核对异常读数，排查误报。确认后的告警才会显示在指挥大屏上，指挥人员可以查看选手编号和位置。',
   Outcome: '结果',
-  'A collection and upload schedule that kept the data fresh while letting every wristband last the whole race.':
-    '得出最佳的数据采集与回传频率方案：既保证数据及时，又让每只手环的续航撑完整场赛事。',
-  'Alert logic': '预警逻辑',
-  'Only confirmed abnormal signals reached the command screen, so supervisors could tell the medical team at a given kilometer exactly which runner needed help.':
-    '只有确认的异常信号才会推送到指挥大屏，监管人员可以直接通知对应公里处的急救人员，去援助具体编号的参赛者。',
-  'I led product and design for a race command platform that put runners, ambulances, and first-aid stations on one 3D map of Yangzhou, used live at the 2019 Yangzhou International Half Marathon.':
-    '我负责一套赛事指挥平台的产品与设计，把跑者、救护车和急救站放进同一张扬州 3D 地图，在 2019 扬州国际半程马拉松现场投入使用。',
+  'In 2019, I led product and design for the Smart Marathon race command platform at Tencent’s healthcare division. It was my first time bringing data from wearables onto the command center screen at a major sporting event.':
+    '2019 年，我在腾讯医疗健康事业部，负责智慧马拉松赛事指挥平台的产品和设计。这是我第一次把智能穿戴设备的数据接到大型赛事的指挥大屏上。',
+  'We had less than a month. I led the team in mapping out the product architecture, the data we needed to track and how the race command staff worked. Together, we had to get the platform ready before the race.':
+    '这个项目的时间不足一个月，我得指挥团队梳理产品架构、数据维度，以及赛事指挥团队的工作流程，和他们一起赶在开赛前把平台做出来。',
+  'Before the race, I went to Yangzhou to test battery life and GPS accuracy with the team behind the official race wristbands. What I remember most is riding an electric scooter along the entire course together, logging both the position reported by the wristband and the one shown on the command center screen as we went.':
+    '赛前，我去了一趟扬州，和赛事官方的手环团队一起实地测试手环的续航和 GPS 定位。我印象最深的是，我们骑着电瓶车沿着赛道走了一遍，一路记录和手环的定位和大屏端展示的位置。',
+  'One detail I especially liked about the data visualization was how I represented people on the map. I used different particle colors to distinguish runners, referees and other groups. Each particle seemed to breathe, pulsing once every time the corresponding wristband sent an update.':
+    '在平台的数据可视化设计上，我有个小巧思。我用不同颜色的粒子在地图上区分跑者、裁判等不同类型的人员，让每颗粒子都有了呼吸感。手环每回传一次数据，对应的粒子就「呼吸」一次。',
+  'The platform worked well on race day. I still remember a runner triggering a heart rate alert at the 7.4 km mark. The command center staff used the map on the big screen to find the nearest ambulance and called the crew to send them to the runner.':
+    '比赛当天，平台用得很顺利。我还记得，有一名选手在 7.4 公里处触发了心率告警。指挥中心的工作人员从大屏上找到了离这名选手最近的救护车，随即打电话请车上的急救人员赶往现场救援。',
   'Smart Marathon V2.0 demo on the Yangzhou 3D map': '智慧马拉松 V2.0 在扬州 3D 地图上的演示',
   'Download the project video': '下载项目视频',
   'Smart Marathon V2.0 demo, recorded on 20 May 2020 (1:07).': '智慧马拉松 V2.0 演示，录制于 2020 年 5 月 20 日（1:07）。',
@@ -756,13 +778,13 @@ export const smartMarathonTranslations: TranslationMap = {
   'Left: ambulances and medical stations along the route. Right: the ambulance marker. Clicking an ambulance shows its driver, phone number, and plate.':
     '左：沿途的救护车与医疗站。右：救护车标识。点击救护车可查看司机、联系方式和车牌。',
   'A wristband reports an abnormal reading.': '手环上报异常数据。',
-  "An alarm spreads out from the runner's position on the map.": '地图上以选手位置为中心扩散报警。',
-  "Click the alarm to see the runner's details.": '点击报警查看选手详情。',
-  'Send help from the nearest first-aid station or ambulance.': '调派最近的急救站或救护车。',
+  "An alert area lights up around the runner’s location.": '选手所在的位置会亮起一片向外扩散的告警区域。',
+  "Click the highlighted area to see the runner’s details.": '点击告警区域，查看选手的详细信息。',
+  'Staff call the nearest first-aid team or ambulance by phone.': '工作人员打电话联系最近的急救人员或救护车。',
   'An alarm spreading from a runner on the course': '赛道上从选手位置扩散的报警',
   'Runner details and nearby medical resources during an alarm': '报警时的选手详情与附近医疗资源',
-  "The alarm spreads out from the runner. From there, the commander opens the runner's details and dispatches the nearest station or ambulance on the map.":
-    '报警从选手位置扩散开来，指挥人员点击即可查看选手详情，并调派地图上最近的急救站或救护车。',
+  "Everyone in the command center could see the alert and the live GPS positions of the ambulances on the same screen. Staff could click the highlighted area to check the runner’s details, then call the nearest ambulance.":
+    '指挥中心的大屏上同时显示告警区域和救护车的实时 GPS 位置，现场所有人都能看到。工作人员可以点击告警区域查看选手信息，再打电话联系最近的救护车。',
   'Set priorities for a delivery of under a month': '在不足一个月的交付周期内排定优先级',
   'Turned their scenarios into the requirements list': '把调研场景整理成需求清单',
   'Designed the chart framework and interactions': '设计图表框架与交互',
@@ -775,8 +797,8 @@ export const smartMarathonTranslations: TranslationMap = {
   'Staff in the race command room watching the platform on the video wall': '赛事指挥室里，工作人员看着大屏上的平台',
   'The race supervision room on race day.': '比赛当天的赛事监管现场。',
   'A staff member on the phone at the command desk': '指挥席上正在打电话的工作人员',
-  'During the race, the platform flagged a runner at 8 km with an abnormal heart rate. Staff called a nearby ambulance to help.':
-    '赛事中，可视化平台上报八公里处一名选手心率异常，工作人员联系附近的救护车进行救援。',
+  'During the race, a heart rate alert lit up on the map at the 7.4 km mark. Staff used the live GPS positions to identify the nearest ambulance and called the crew.':
+    '比赛当天，一名选手在 7.4 公里处触发了心率告警。工作人员根据大屏上的实时 GPS 位置，找到了离选手最近的救护车，打电话联系了车上的急救人员。',
   'Officials and the team in front of the video wall in the command room': '指挥室大屏前的领导与团队',
   'Yu Ting, Vice Mayor of Yangzhou, visited the command room during the race, praised the big screen as innovative, and asked for specific improvements.':
     '扬州市副市长余珽在赛事期间视察了智慧管理现场，对可视化智慧大屏的创新性表示了肯定，并对后续改进提出了具体要求。',
@@ -1102,7 +1124,6 @@ export const healthcareServiceTranslations: TranslationMap = {
     '我们帮医院搭建了线上就医服务平台，主要是挂号、缴费、查报告，用来缓解「三长一短」：挂号长、缴费长、等报告长、看病短。',
   'Offline, we walked the hospital and followed patients. We looked for the points where people got lost between steps, and drew that as their journey. At the triage desk, the lifts, the payment windows, and the stairs, we put roll-up banners, floor decals, and acrylic boards, so a person could see where to go next.':
     '线下导引：我们去医院实地勘察，并随访病人，找到他们在各个环节找不到地方的点，总结成用户旅程。在分诊台、电梯、缴费窗口、楼梯这些位置，做了易拉宝、地贴、亚克力板，指引看病的去处。',
-  'I went with the team to Fudan University Shanghai Cancer Center.': '为此我随团队来到上海复旦肿瘤医院。',
   'While I was designing the payment step, I borrowed a scanner from the hospital. I set it at the distance of a real payment window and kept changing the size of the QR code, until staff could scan it from a comfortable distance, and a failed scan did not have to be repeated. It was a small piece of a large service.':
     '我在设计线上就医缴费模块的时候，从医院借了一个扫码枪，模拟真实缴费窗口的距离，反复调整二维码的大小，直到工作人员能在最舒适的距离扫上，少一次扫不上再扫一次。这只是整个服务设计里很小的一个环节。',
   'After the materials were produced, we stayed for two weeks. We walked the path from the moment a patient came in, and kept moving the materials, so that at each point on the journey the guidance was clear.':
@@ -1122,18 +1143,22 @@ export const healthcareServiceTranslations: TranslationMap = {
     '一次完整的就医，要在时间和空间上拆成不同的点。设计就是线，把每个点连起来。面是真实的空间，点和线要在那里串起来。',
   'The line': '线',
   'The place': '面',
-  'In August 2017 I joined Tencent Healthcare and worked on my first project with a hospital, improving how patients get through a visit.':
-    '2017 年 8 月，我正式入职腾讯医疗健康部门，并参与了第一个和医院合作，升级就医服务体验的项目。',
-  'We built the hospital an online platform for registration, payment, and reports. It went after the "three longs and one short": long waits to register, to pay, and for reports, and a short time with the doctor.':
-    '我们帮医院搭建线上就医服务平台，主要功能是挂号、缴费、查报告，解决「三长一短」：挂号长、缴费长、等报告长、看病短。',
-  'Offline, we walked the hospital and followed patients. We looked for the points where people got confused or lost at each step, and mapped their journey. At the triage desk, the lifts, the payment windows, and the stairs, we put roll-up banners, floor decals, and acrylic boards, so a person could see where to go next.':
-    '线下导引服务：我们去医院实地勘察，并随访病人，找到他们在医院内会疑惑、在各个就医环节找不到地方的点，并总结他们的用户旅程。在分诊台、电梯、缴费窗口、楼梯等位置，制作易拉宝、地贴、亚克力板，指引病人看病的去处。',
-  'While I was designing the payment step, I borrowed a scanner from the hospital. I set it at the distance of a real payment window and kept changing the size of the QR code, until staff could scan it from a comfortable distance on the first try. It was a small piece of a large service.':
-    '我在设计线上就医缴费模块时，从医院借了一个扫码枪，模拟真实缴费窗口的距离，反复测试调整缴费二维码的面积，直到工作人员能在最舒适的距离一次扫码成功。这只是整个庞大服务设计里很小的一个环节。',
-  'After the materials were produced, we stayed on site for two weeks. We walked the route a patient takes from the entrance and kept moving the materials until every point on the visit map had clear guidance.':
-    '物料设计并生产好后，我们驻场 2 周，测试患者从进医院开始的路径、步线，反复调整物料位置，确保病人到达每一个就医地图的点都能看到清晰的物料指引。',
-  'It was tiring, but the project planted a seed in me. It was human-centered design in the real sense.':
-    '虽然很累，但这个设计项目在我心里种下了种子，是真正的「以人为本」。',
+  'I joined Tencent Healthcare in August 2017. That was when I first worked with a hospital to improve the experience of going to see a doctor.':
+    '2017 年 8 月，我正式入职了腾讯的医疗健康事业部，参与了第一个和医院合作、升级就医服务体验的项目。',
+  'I went with the team to Fudan University Shanghai Cancer Center. We helped the hospital build an online platform and worked on the signs that would guide patients through the hospital.':
+    '我随团队来到了上海的复旦肿瘤医院，帮医院搭建线上就医平台，也做线下的导引服务。',
+  'Patients could register, pay and check their test results online. We wanted to address what people called “three long waits and one short visit”. You waited a long time to register, a long time to pay and a long time for your results. The time you actually got with the doctor was short.':
+    '线上主要是挂号、缴费、查报告。我们想解决患者就医时遇到的「三长一短」问题，就是挂号时间长、缴费时间长、等报告时间长，看病时间短。',
+  'We walked through the hospital and followed up with patients to find out where they got confused or lost. We mapped out their visits and used that map to decide where to put floor decals, roll-up banners, acrylic signs and posters. We wanted patients to see where to go next as they reached the triage desk, the lifts, the payment windows or the stairs.':
+    '做线下导引服务时，我们去医院实地勘察，也对病人进行随访，找到他们在就医过程中会疑惑、会找不到地方的那些点。我们对照着患者的旅程图，在分诊台、电梯、缴费窗口、楼梯等位置布置了地贴、易拉宝、亚克力板、海报等物料，让病人知道接下来该往哪儿走。',
+  'I still remember borrowing a scanner from the hospital when I was designing the online payment screen. To recreate the setup at the payment window, I kept testing different scanning distances and adjusting the size of the QR code until the staff could scan it on the first try from a distance that felt comfortable to them.':
+    '我还记得，在设计线上就医缴费模块时，我从医院借了一个扫码枪。为了模拟真实缴费窗口的场景，我反复测试扫码距离，调整缴费二维码的面积，直到工作人员能在最舒适的距离一次扫码成功。',
+  'It was such a small part of the whole project, but I can still picture it.':
+    '这是整个庞大的服务设计里很小的一个环节，但我记忆犹新。',
+  'Once the signs were ready, we spent two weeks at the hospital. We started at the entrance and walked the routes patients would take, moving the signs until we could see the next one at every point along the way.':
+    '物料设计、生产好后，我们去医院驻场了两周。从患者进医院开始，我们沿着他们就医的路线走，反复调整物料的位置，确保病人走到就医地图上的每一个点，都能在视野范围内看到清晰的指引。',
+  'Those two weeks working at the hospital and commuting back and forth were tiring. But I saw patients actually using our online and on-site guidance to find their way around the hospital, moving from one place to the next in an orderly way and spending less time waiting. That gave me a real sense of accomplishment and made me feel that my work mattered. This project planted a seed in me and helped me truly understand what human-centered design means.':
+    '那两周的医院驻场以及来回通勤，确实挺累的。但看到患者在就医场景中真正用上了我们线上、线下的就医指引，有序地奔走于医院各处，减少了等待的时间，我充满了成就感和价值感。这个项目在我心里埋下了一颗种子，也让我真正体会到了什么是以人为本的设计。',
   'In the hospital, I watched how patients moved through the visit and where they got stuck.': '在一线就医环境观察就医行为与痛点。',
   'We interviewed patients, nurses, doctors, and other hospital staff, and turned what we heard into an experience map of the real pain points. We designed the online registration flow and the in-hospital materials from that map.':
     '总的来说，我们对病患、护士、医生以及其他医护人员进行用户访谈，得出体验地图和真实的痛点。基于此开展线上挂号流程和线下物料的设计。',
@@ -1147,22 +1172,25 @@ export const healthcareServiceTranslations: TranslationMap = {
     '电梯旁的宣传海报、走廊里的流程指引易拉宝、候诊区的流程说明大海报、窗口的操作指引贴纸、地面的地点引导地贴，让患者在每个点都知道往哪走。',
   'The account and the materials went live on 16 October 2017. We worked with the medical guides in the halls, helping patients find their next step, and followed up a week later.':
     '公众号和线下物料在 2017 年 10 月 16 日上线。我们和导医们在现场引导患者，一周后回访。',
-  'Patients were spending 4.5 fewer hours in the hospital on average, and doctors 3 fewer hours collecting materials. Doctors and patients thanked us in person.':
-    '患者平均在院时间减少 4.5 小时，医生收集材料的时间平均减少 3 小时。医生和患者当面向我们道谢。',
+  'Patients were spending 4.5 fewer hours in the hospital on average, and doctors 3 fewer hours collecting materials.':
+    '患者平均在院时间减少 4.5 小时，医生收集材料的时间平均减少 3 小时。',
+  'Doctors and patients thanked us in person.': '医生和患者当面向我们道谢。',
   'CN-Healthcare, 8 July 2018: "Fudan University Shanghai Cancer Center: a precise patient service platform built on the electronic visit card."':
     '健康界，2018 年 7 月 8 日：《复旦大学附属肿瘤医院：基于电子就诊卡的患者精准服务平台》',
   'In the lobby, banners showed how to book, where to enter, and how to pay on WeChat or Alipay without queuing.':
     '大厅里的易拉宝写着怎么预约、从哪进，以及怎么用微信或支付宝缴费不排队。',
   'The WeChat payment banner listed the steps, and people stopped to follow them. Account cards were stacked at the counter.':
     '微信支付易拉宝列出了步骤，有人停下来照着做。窗口上叠着公众号卡片。',
-  'The 2017 fieldwork board, recolored for this page. The prescription in the last panel is blurred.':
-    '2017 年的调研板，为这个页面改了配色。最后一格里的处方单做了模糊。',
-  'The 2017 design board, recolored for this page. Names on the mock screens are blurred.':
-    '2017 年的方案板，为这个页面改了配色。界面上的姓名做了模糊。',
+  'Outpatient visits and patient interviews at Fudan University Shanghai Cancer Center, 2017':
+    '2017 年，复旦大学附属肿瘤医院门诊就医流程调研与患者访谈',
+  'Online patient services and hospital signage at Fudan University Shanghai Cancer Center, 2017':
+    '2017 年，复旦大学附属肿瘤医院线上就医服务与院内导引设计',
   'User research and interviews': '用户调研与访谈',
   'Design method and direction': '设计方法与方向',
-  'Before launch · 24 August 2017': '上线前 · 2017 年 8 月 24 日',
-  'Three days after launch · 19 October 2017': '上线后三天 · 2017 年 10 月 19 日',
+  'Before launch': '上线前',
+  '24 August 2017': '2017 年 8 月 24 日',
+  'Three days after launch': '上线后三天',
+  '19 October 2017': '2017 年 10 月 19 日',
   'Four fieldwork panels marked 望, 闻, 问, and 切 over slides of the outpatient visit, the pathology consultation, patient interviews, and the visit I went through':
     '四格调研板：望、闻、问、切，底下是门诊流程、病理会诊、患者采访和切身体验的幻灯片',
   'The fieldwork board from 2017, redrawn light. The prescription in the last panel is blurred.':
@@ -1188,13 +1216,31 @@ export const larkGlobalTranslations: TranslationMap = {
   ...common,
   'Lark and Feishu': 'Lark 与飞书',
   'Marketing Design and DesignOps': '营销设计与设计效能',
-  'The Customer Stories landing page on larksuite.com, with a story detail page beside it': 'larksuite.com 上的客户故事落地页，旁边是一篇故事详情页',
-  'A Customer Story page with the CMS template fields highlighted in orange': '客户故事页面，橙色标出的是 CMS 模板字段',
   'The Feishu Project homepage on project.feishu.cn': 'project.feishu.cn 上的飞书项目首页',
   'The interface component library, with abstract interfaces grouped by product': '界面组件库，抽象界面按产品分组',
   'The Feishu brand asset platform: the home page and asset category pages': '飞书品牌资产库：首页与素材分类页',
-  'Web experiences and reusable systems that helped marketing teams publish, test, and sell faster.':
-    '通过网站体验与可复用系统，帮助营销团队更快发布、验证并支持销售。',
+  'While redesigning the Customer Stories section of Lark’s global website, I noticed that even after the marketing team had the copy and images ready, it usually took another day or two for a story to go live. My experience designing B2B SaaS products at Tencent had taught me to look at the entire workflow to see where we could save time.':
+    '在飞书负责 Lark 海外官网「客户故事」模块改版时，我注意到，一篇客户故事从营销同事准备好文案和配图，到正式发布至官网，通常还需要一到两天。过去在腾讯做 To B SaaS 系统的经历，让我习惯从整个业务流程中寻找提升效能的空间。',
+  'Every story went through layout, front-end development, design review and final approval from marketing. My brief covered the landing page banner, industry filters, card layout and individual story pages. I also built the front end myself in Framer. I broke the story template into CMS fields and set rules for character limits, line breaks and how the layout adapted to different screen sizes. After several rounds of testing and a training session, the marketing team could update and publish stories independently in 30 to 60 minutes.':
+    '当时，每篇客户故事的上线都需要经历设计排版、前端开发、设计走查和营销确认。除了原本负责的首页 Banner、行业筛选、卡片布局及详情页设计，我尝试用 Framer 独立完成前端实现，并将详情页拆解成一系列 CMS 字段，提前设定字数上限、换行逻辑和响应式适配规则。经过多轮测试和一次上手培训，营销同事便能独立完成内容更新与发布，整个过程缩短到了半小时至一小时。',
+  'I also worked on the redesign of Feishu’s website in China and regularly updated its hero images. Once the new publishing workflow was in place, I turned to how designers worked with one another and with colleagues in other departments.':
+    '除了海外官网，我还负责国内飞书官网的改版及头图更新。在梳理完海外官网的发布流程后，我开始关注设计团队内部及跨部门的协作效率。',
+  'Each Feishu feature had its own design team. For a single hero image showing several features, I had to request Figma files from each team and check that I had the latest versions. We shared a design language, but every team had its own way of organizing and updating product screens. Designers across the company faced the same problem.':
+    '当时飞书的每个功能模块都有独立的设计组。一张官网头图如果涉及多个产品功能，就需要分别向各组索取 Figma 稿，并逐一确认版本。尽管大家遵循同一套设计语言，产品界面设计稿的整理和更新却缺乏统一的规范。这也是整个设计中心普遍存在的协作问题。',
+  'Drawing on my experience building a shared data platform for Tencent’s Smart Hospital project, I worked with my design lead and the head of Feishu’s design center to bring the teams together around a shared library of product screens in Chinese, English and Japanese. I set the standards for organizing and updating the files. Each team designated someone to add new components to the library every two months. Even as teams changed, new designers could quickly see what was available and who was responsible for it.':
+    '借鉴之前在腾讯做智慧医院数据中台的经验，我与设计组长及设计中心负责人沟通，推动各功能设计组共同建立了一套覆盖中、英、日三种语言的产品界面组件库。由我制定统一的整理和更新规范，各组指定一位接口人，每两个月将新增组件整理入库。即使团队经历人员更迭，新加入的设计师也能快速了解现有资源及对应的负责人。',
+  'Years of campaigns and events had also left us with a large collection of photos, videos and presentation decks. I built a brand asset library in Feishu aPaaS, set standards for naming, categorizing and uploading files, and gave design, product, marketing and sales teams one place to search for materials they could reuse.':
+    '考虑到历次运营和商业活动还积累了大量照片、视频、PPT 等不同格式的设计资产，我进一步利用飞书 aPaaS 搭建了品牌资源库，制定文件命名、分类和上传规范，并提供统一的搜索入口。设计、产品、营销和销售团队都可以从中获取和复用所需的素材。',
+  'If I were designing this workflow today':
+    '如果今天再做这套工作流',
+  'Looking back, I was already using workflow design to help teams work together more efficiently before generative AI became commonplace. Marketing could publish stories without waiting for a designer or developer, and designers could reuse screens without requesting files from each team.':
+    '现在回头看，在生成式 AI 普及之前，我就已经在通过设计工作流来提升跨部门协作的效率。营销同事可以自己发布客户故事，设计师做官网配图时，也不用再逐组找人要稿。',
+  'Within the design team, I’d use Figma MCP to connect an automated workflow to each team’s design files. Once a designer approved a screen, the workflow would sync the latest version to the shared library. No one would have to collect and update screens by hand every two months.':
+    '如果今天再做，我会先从设计团队内部的维护工作入手。通过 Figma MCP 接入各组的设计文件，配合自动化流程，在设计师确认定稿后，将最新版界面同步到共享组件库。这样就不用再安排专人每两个月手动收集、更新一次。',
+  'For sales, HR and executive assistants, I’d add an AI agent to the brand asset platform. Colleagues could describe what they need and who it’s for. For example, if someone in sales needed to show a client how to schedule meetings across time zones, the agent could use RAG to find the two relevant slides in a past presentation and return them with the latest Feishu Calendar screen and links to the originals.':
+    '我还想在品牌资产平台里加一个智能体入口。销售、HR 或秘书需要素材时，用文字说清楚要给谁看、用在什么场合就行。比如，销售要向客户演示怎么用飞书日历安排跨时区会议，智能体可以通过 RAG 从过去的演示文稿里找出相关的两页，配上最新版的日历界面和原稿链接。',
+  'If personal AI agents become commonplace at work, employees could skip the platform altogether. They could tell their own agent what they’re working on and ask it to gather the materials they have permission to use across teams.':
+    '再往后，如果每位员工都有自己的工作智能体，连品牌资产平台也不用专门打开了。告诉自己的智能体要做什么，它就能在权限范围内跨部门取用所需的设计资产。',
   'The live Customer Stories page on larksuite.com': 'larksuite.com 上线中的客户故事页面',
   'The Customer Stories site is still live.': '客户故事网站至今仍在线上运行。',
   'Visit larksuite.com': '访问 larksuite.com',
@@ -1217,63 +1263,119 @@ export const larkGlobalTranslations: TranslationMap = {
   'Internal systems': '内部系统',
   'CMS templates, interface components, asset retrieval, SOPs, training, and ongoing operations.':
     'CMS 模板、界面组件、资产检索、SOP、培训与持续运营。',
-  'Customer Stories as a system': '把客户案例做成一套系统',
-  'Customer Stories needed to attract local prospects while giving PMM and Sales a faster route from brief to publication.':
-    '客户案例需要吸引本地潜在客户，同时缩短 PMM 和销售从提出需求到内容发布的过程。',
   'Customer Stories landing page': '客户案例首页',
   'Wide desktop view showing regional filters, featured stories, story cards, and lead capture':
     '桌面端宽幅视图，展示区域筛选、精选案例、内容卡片与线索收集',
-  'Business context': '业务背景',
-  'Lark needed different customer evidence for different regions. The site had to improve brand credibility while supporting faster sales conversations and lead generation.':
-    'Lark 需要针对不同市场提供相应的客户证据。网站要兼顾品牌可信度、销售沟通和线索转化速度。',
-  'Regional relevance': '区域相关性',
-  'Different markets needed customer stories that reflected local industries, use cases, and buyer concerns.':
-    '不同市场需要能回应当地行业、使用场景与采购顾虑的客户故事。',
-  'Faster testing': '更快验证',
-  'PMM teams needed to publish and adjust stories quickly as commercial strategies changed.':
-    '商业策略变化时，PMM 团队需要快速发布并调整案例内容。',
-  'Sales support': '销售支持',
-  'The website needed to help sales teams explain product value with credible customer evidence.':
-    '网站需要用可信的客户证据，帮助销售更清楚地说明产品价值。',
-  'Building without a dedicated engineer': '没有专职工程师也能落地',
-  'Limited engineering capacity made self-directed development the fastest way to test the new publishing model.':
-    '工程资源有限，自主搭建成为验证新发布模式最快的办法。',
-  '2 weeks': '2 周',
-  'From learning Framer to a working landing-page and story-page template.':
-    '从学习 Framer 到完成可用的首页与案例页模板。',
-  'The build included tag filters, card behavior, motion, and content templates. Unresolved platform features were discussed directly with the Framer team.':
-    '搭建范围包括标签筛选、卡片交互、动效与内容模板。平台能力不明确时，我们直接与 Framer 团队沟通确认。',
-  'Framer tool and build process': 'Framer 工具与搭建过程',
-  '16:10 image showing tool evaluation, template construction, filters, card logic, and interaction tests':
-    '16:10 图片，展示工具评估、模板搭建、筛选、卡片逻辑与交互测试',
-  'Turning pages into reusable modules': '把页面拆成可复用模块',
-  'The final site separated layout rules from story content so PMM could manage regional updates independently.':
-    '最终网站将版式规则与案例内容分离，让 PMM 可以独立维护不同地区的更新。',
-  'CMS template system': 'CMS 模板系统',
-  'Tall image showing editable CMS fields, module rules, and reusable story layouts': '长图，展示可编辑的 CMS 字段、模块规则与可复用案例版式',
-  'What became reusable': '沉淀下来的模块',
-  'Industry and region tags': '行业与地区标签',
+  'Redesigning Customer Stories': '客户故事板块设计改版',
+  'The sales team sketched out what each page needed to cover. I used those sketches to decide what readers should see first and where to offer a way to contact sales.':
+    '销售团队在草图里列出了两个页面要展示的信息。拿到草图后，我先考虑读者第一眼应该看到什么，以及他们读到哪一步可能想联系销售。',
+  'Sales brief': '销售需求草图',
+  'Page design · Sample content': '页面设计稿 · 示例内容',
+  'Sales wireframe for the Customer Stories landing page': '销售团队提供的客户故事首页草图',
+  'Customer Stories landing page with a featured story and industry filters': '客户故事首页设计稿，包含推荐案例和行业筛选',
+  'Sales wireframe for an individual customer story': '销售团队提供的客户故事详情页草图',
+  'Customer story design with three key results, a company profile and a floating contact card':
+    '客户故事详情页设计稿，包含三项关键成果、客户名片和联系销售浮窗',
+  'Finding a relevant story': '首页：找到同行的案例',
+  'The brief listed four filters. In the design, I placed the industries directly above the story cards. Readers looking for a company like theirs can scan the options without opening a menu.':
+    '草图里列了四种筛选条件。设计首页时，我把行业选项直接排在案例卡片上方，访客想找同行的案例，扫一眼就能选中自己的行业。',
+  'For visitors who are just browsing, the customer logos and a featured story offer a starting point. Each card repeats its industry label, even when all stories are visible.':
+    '对随意浏览的访客，熟悉的品牌和一篇推荐故事可以作为阅读的起点。每张卡片上也保留了行业标签，浏览全部案例时依然能看到。',
+  'Visual hierarchy on the story page': '详情页的信息层级',
+  'I gave the headline and three key figures the most visual weight. I set the numbers in bold blue type, close to the headline size, with a smaller caption explaining each result.':
+    '我把文章标题和三组关键数字放在首屏最醒目的位置。数字用蓝色加粗，字号接近标题，下方用小字说明每项指标的含义。',
+  'A business card for the customer': '一张客户名片',
+  'I chose one memorable line from the customer’s comments on Lark and set it in large type beneath the speaker’s photo, name and role. The card lists company size, industry, country and use case in a single row.':
+    '我从企业 KOL 对飞书的评价里挑出最有感染力的一句话，放大作为引言。上方是发言人的头像、姓名和职务，下方并排列出企业规模、行业、所在国家和使用场景，整张卡片就像一张企业名片。',
+  'A persistent contact button': '联系销售与留资',
+  'I made “Contact Sales” the primary button in a floating panel on the right. It stays in view as readers scroll, so they can ask a question or leave their contact details at any point.':
+    '我把「联系销售」设为右侧浮窗的主按钮。读者往下翻阅长文时，浮窗始终停留在原位，方便他们随时咨询或留下联系方式。',
+  'Building the pages in Framer': '用 Framer 实现前端',
+  'I built both pages in Framer in two weeks, from the timed banner, industry filters and responsive cards on the homepage to the story template’s image and text fields, quote length and spacing, and floating contact panel.':
+    '我用两周时间在 Framer 里独立完成了两页的前端开发：首页实现了 Banner 轮播计时、行业筛选和卡片适配，详情页实现了图文绑定、引言字数与间距控制，以及联系销售的浮窗。',
+  'Customer Stories homepage': '客户故事首页',
+  'Story detail page': '客户故事详情页',
+  'Banner timing': '轮播计时',
+  'Industry filter': '行业筛选',
+  'Card layout': '卡片适配',
+  'Images and fields': '图文绑定',
+  'Quote limits': '引言限字',
+  'Floating panel': '联系浮窗',
+  'Fields sales can edit': '销售可自主替换的字段',
+  'Orange outlines mark the fields that sales can update in Framer CMS. Open either design to inspect the full page.':
+    '橙色框标出了销售同事可以在 Framer CMS 中直接替换的内容。点击设计稿可放大查看整页。',
+  'Homepage fields': '首页字段',
+  '14 customer logos': '14 个客户 Logo',
+  'Each logo above the banner can be replaced individually.':
+    'Banner 上方的 14 个客户 Logo 均可单独替换。',
+  'Featured story': '首页 Banner',
+  'Cover image, headline and industry label.':
+    '头图、标题和行业标签。',
   'Story cards': '案例卡片',
-  'Hero and banner modules': '首屏与横幅模块',
-  'Article content blocks': '文章内容模块',
-  'Typography rules': '文字排版规则',
-  'Motion behavior': '动效规则',
-  'Reported efficiency improvement after PMM took ownership of routine Customer Stories updates.':
-    'PMM 接手客户案例日常更新后，反馈发布效率提升。',
-  'Publishing SOP': '发布 SOP',
-  'Wide before-and-after workflow showing the handoff change from repeated design support to PMM self-service':
-    '宽幅前后对比流程，展示从反复依赖设计支持到 PMM 自助发布的变化',
-  'Extending the product visual language': '扩展产品视觉语言',
-  'The same approach continued into product websites.': '同一思路延伸到产品网站。',
-  'Feishu Project homepage': '飞书项目首页',
-  'Wide product page showing the five core benefits, clearer hierarchy, and product interface views':
-    '宽幅产品页，展示五项核心价值、更清晰的信息层级与产品界面',
-  'Feishu Project website': '飞书项目网站',
-  'Refined the product homepage around five core benefits and a clearer information hierarchy.':
-    '围绕五项核心价值重构产品首页，并改善信息层级。',
-  'Creating a shared interface library': '建立共享界面组件库',
-  'Repeated interface recreation created delays, inconsistent visuals, and avoidable review cycles across teams.':
-    '各团队反复重做界面，带来了延误、视觉不一致和本可避免的审核成本。',
+  'Cover image, industry label, story title and the customer logo at the bottom left of each card.':
+    '每张卡片的封面图、行业标签、案例名称及左下角的客户 Logo。',
+  'Story detail fields': '详情页字段',
+  'Story header': '首屏信息',
+  'Industry, title, introduction, cover image and three key results, each with a value and a caption.':
+    '行业标签、标题、引言、主图和三组关键成果。每组的数值与说明分别填写。',
+  'Customer profile': '客户名片',
+  'Portrait, name, role and quote, plus the company logo, profile, size, industry, country and use case.':
+    '发言人的头像、姓名、职务和引言，以及企业 Logo、简介、规模、行业、所在国家和使用场景。',
+  'Article': '案例正文',
+  'Section headings, body text and illustrations.':
+    '各章节的小标题、正文和配图。',
+  'Full homepage template with editable customer logos, featured story and card fields highlighted in orange':
+    '客户故事首页全稿，橙色框标出 14 个客户 Logo、Banner 和案例卡片的可替换字段',
+  'Full story template with editable results, speaker details, company profile, text and illustrations highlighted in orange':
+    '客户故事详情页全稿，橙色框标出首屏成果、发言人信息、企业资料、正文和配图的可替换字段',
+  'A publishing workflow for marketing': '营销团队的自助发布流程',
+  'To shorten the time between a request from PMM or Sales and publication, I set up the story fields in Framer CMS and documented the publishing workflow. I then walked the sales team through the process in an onboarding session.':
+    '为了缩短 PMM 和销售从提出需求到内容发布的时间，我在 Framer CMS 里配置好客户故事的各个字段，把发布步骤整理成操作规范，给销售团队做了一次上手培训。',
+  '30–60 min':
+    '30–60 分钟',
+  'With copy and images ready, marketing could fill in the template and publish a story independently in about half an hour to an hour.':
+    '文案和配图备齐后，营销同事自己填写模板、发布一篇客户故事，通常需要半小时到一小时。',
+  'With copy and images ready, publishing a story took 1–2 days before the redesign and 30–60 minutes with the template':
+    '从文案和配图备齐到发布，改版前需要 1–2 天，使用模板后约需 30–60 分钟',
+  'Redesigning the Feishu Project website and product illustrations': '飞书项目官网改版与产品配图设计',
+  'I also designed the desktop and mobile versions of the Feishu Project website. Both follow the same sequence: what the product does, how different people use it, and what customers have achieved.':
+    '除了 Lark 海外官网，我还负责飞书项目官网的桌面端和移动端改版。两端的内容顺序一致：先介绍产品能解决哪些问题，再展示不同角色的使用场景，最后用客户案例说明实际成效。',
+  'Four features in one workflow':
+    '用一条流程串起四项功能',
+  'The hero follows a messaging feature from review through development and testing. The sections below explain how teams break down work, switch views, automate routine tasks and collaborate in Feishu.':
+    '我用「消息模块开发」这项需求，把评审、开发和联调串在一张流程图里。往下依次展开流程拆解、多视图切换、自动化操作和团队协作四项功能。',
+  'Five roles, five perspectives':
+    '按角色查看使用场景',
+  'Readers can switch roles to see the tasks that matter to them. On desktop, the copy sits beside the illustration. On mobile, the two stack so the diagram has the full width of the screen.':
+    '业务管理者、工程师、项目经理、商务和运营可以切换到各自的工作场景。桌面端图文并排，移动端改为上下排列，把整行宽度留给配图。',
+  'Customer results and consultation':
+    '客户案例与购买咨询',
+  'Each customer card pairs a quote with results. I placed the consultation button at the top and again below the cases, alongside the time it takes to switch.':
+    '客户卡片把用户评价和业务数据放在一起。首屏和页尾都保留了「购买咨询」入口，页尾还标明迁移所需的时间，读者看完案例就能直接咨询。',
+  'Team lead':
+    '业务管理者',
+  'I pulled one overdue task out of the list and connected it to the team’s discussion of the delay.':
+    '从列表里突出一条延期任务，连到群里的延期提醒和讨论，方便管理者同时看到问题和原因。',
+  'Engineer':
+    '工程师',
+  'I kept the GitLab integration and the matching workflow step to show how a code commit moves a task forward.':
+    '保留 GitLab 插件和对应的开发节点，用连线说明一次代码提交如何推动任务流转。',
+  'Project manager':
+    '项目经理',
+  'I paired the priority breakdown with two workflows so project managers could compare how product and technical requests move through the team.':
+    '把优先级分布和两类需求流程放在一起，便于项目经理对照产品需求与技术需求各自的处理步骤。',
+  'Sales':
+    '商务',
+  'I linked a customer’s preference for a trial to the handoff step so the next person could see what the customer had requested.':
+    '把客户列表中的一条记录展开，将「先试试看」这一意向连到客户对接节点，交代下一步要跟进什么。',
+  'Operations':
+    '运营',
+  'I traced a bug report from a support conversation to its place in the team’s daily issue list.':
+    '从服务台会话里的「Bug 反馈」连到当天的反馈列表，标出这条问题的负责人和处理状态。',
+  'From product screens to a shared GTM library':
+    '从官网配图到 GTM 商业化材料组件库',
+  'A single website illustration often needed screens from several teams. We already shared UI components, but I still had to ask each team for its latest screens. I worked with the design leads to bring those screens and the simplified versions we drew for marketing into one Figma library.':
+    '一张官网配图经常要用到几个功能模块的界面。飞书已有公共组件库，但要拿到完整的产品界面，我还得逐组找人、确认版本。我和设计组长、设计中心负责人一起推动各组共享设计稿，把做官网时重新绘制的抽象界面也收进了同一个 Figma 库。',
   'Feishu product functions documented by 2023 Q1': '截至 2023 年第一季度完成归档的飞书产品功能',
   'Languages supported across Chinese, English, and Japanese': '支持中文、英文与日文',
   'Abstract interface assets in the domestic component set': '国内组件库中的抽象界面资产',
@@ -1281,12 +1383,19 @@ export const larkGlobalTranslations: TranslationMap = {
   'Multilingual interface component library': '多语言界面组件库',
   'Wide view showing standard and abstract interface components across product groups and languages':
     '宽幅视图，展示跨产品组与多语言的标准界面和抽象界面组件',
-  'Workflow before and after the library': '组件库建立前后的流程',
-  'Wide process map showing how approved interfaces replaced repeated abstraction, confirmation, and rework':
-    '宽幅流程图，展示已审核界面如何替代反复抽象、确认与返工',
+  'Designers used to request screens from each team. Each team’s contact now adds new components to the shared Figma library every two months.':
+    '过去设计师需要逐组索取界面。建库后，各组接口人每两个月把新增组件整理到 Figma 共享界面库中。',
   'Building the brand asset platform': '搭建品牌资产平台',
-  'The asset platform brought interface files, abstract UI, videos, and commercial materials into one searchable place.':
-    '资产平台把界面文件、抽象 UI、视频和商业素材集中到一个可检索入口。',
+  'Product and industry directory':
+    '产品与行业导航',
+  'Finding and maintaining the files':
+    '素材取用与维护',
+  'Sales and marketing could browse by product, language or industry, open the right file in Figma and either export an image or copy the component into a design.':
+    '销售和市场同事可以按产品、语言或行业查找素材，点击卡片进入对应的 Figma 文件，直接导出图片或把组件复制到自己的设计稿里。',
+  'Each team listed a contact on its component cards to handle feedback and add new components to the library every two months.':
+    '每张组件展示卡都标明了维护人。各组接口人负责跟进使用反馈，每两个月将新增组件整理入库。',
+  'Designers could reuse the screens, but sales teams also needed event photos, videos and presentation decks. I built a searchable library in Feishu aPaaS for all these materials.':
+    '界面组件可以在 Figma 里复用，但销售同事还需要历次活动的照片、视频和演示文稿。我用飞书 aPaaS 搭建了品牌资产平台，让大家在同一个地方检索这些材料。',
   'Built with Lark aPaaS': '基于飞书 aPaaS 搭建',
   'With limited engineering resources, the design team defined the first release around upload, download, categories, and file formats, then built the platform internally.':
     '在工程资源有限的情况下，设计团队先确定上传、下载、分类与文件格式等首期能力，再在内部完成平台搭建。',
@@ -1299,40 +1408,17 @@ export const larkGlobalTranslations: TranslationMap = {
   'Accumulated users after eight workdays': '上线 8 个工作日累计用户',
   'Page views on launch day': '上线首日浏览量',
   'Weekly page views': '每周浏览量',
-  'Researching AI-assisted design operations': '研究 AI 如何辅助设计运营',
-  'The existing systems create a practical foundation for testing where AI can reduce repeat work without weakening review quality.':
-    '现有系统为后续实验提供了真实基础：AI 可以在哪些环节减少重复劳动，同时不降低审核质量。',
-  'This is an active research direction based on the operational work above. It is not presented as a shipped Lark product.':
-    '这项研究延续了上述设计运营实践，目前仍在推进，尚未作为 Lark 产品功能上线。',
-  'Brief understanding': '需求理解',
-  'Can AI turn a PMM brief into a structured first draft while keeping the business goal visible?':
-    'AI 能否把 PMM 需求整理成结构化初稿，同时不丢失业务目标？',
-  'Approved asset retrieval': '已审核资产检索',
-  'Can multimodal search find the right interface, campaign, and brand assets from the existing libraries?':
-    '多模态检索能否从现有资产库中找到合适的界面、营销与品牌素材？',
-  'Localization support': '本地化支持',
-  'Can AI adapt page structure and copy for a market without changing verified customer facts?':
-    'AI 能否针对不同市场调整页面结构和文案，同时保留已核实的客户事实？',
-  'Preflight review': '交付前检查',
-  'Can AI flag brand, accessibility, terminology, and responsive issues before design handoff?':
-    'AI 能否在设计交付前发现品牌、无障碍、术语和响应式问题？',
-  'Approved context': '已审核上下文',
-  'Brief and intent': '需求与意图',
-  'AI-assisted draft': 'AI 辅助初稿',
-  'Human review': '人工审核',
-  'Publish and measure': '发布与衡量',
-  'Evaluation should compare cycle time, factual accuracy, brand consistency, localization quality, and the amount of human correction required.':
-    '评估将比较制作周期、事实准确度、品牌一致性、本地化质量，以及所需人工修改量。',
-  'AI efficiency research framework': 'AI 效率研究框架',
-  'Wide diagram connecting approved knowledge, multimodal asset search, assisted drafting, human review, and measurable outcomes':
-    '宽幅图，连接已审核知识、多模态资产检索、辅助起稿、人工审核与可衡量结果',
   'Outcomes and contribution': '成果与贡献',
-  'The work moved from individual web pages to reusable systems that teams could operate and improve themselves.':
-    '工作从单个网页逐步沉淀为团队可以自行运营、持续改进的复用系统。',
-  'Efficiency improvement reported for the Customer Stories publishing workflow.': '客户案例发布流程反馈的效率提升',
-  'A repeatable operating model': '可持续复用的运营方式',
-  'Templates, standards, training, ownership, and feedback kept the systems useful after launch.':
-    '模板、规范、培训、明确的维护责任与反馈机制，让系统上线后仍然持续发挥作用。',
+  '1–2 days':
+    '1–2 天',
+  'Publishing a customer story':
+    '客户故事发布用时',
+  'Once the copy and images were ready, marketing could publish each story without waiting for design or engineering.':
+    '文案和配图备齐后，营销同事就能自己发布客户故事，不再需要设计和开发逐篇跟进。',
+  'Brand asset platform usage':
+    '品牌资产平台的使用情况',
+  'The screens I redrew for Feishu Project became reusable components in the shared library. I remember getting positive feedback from colleagues who used them.':
+    '我为飞书项目官网重新绘制的界面，后来也收进了共享组件库。记得当时用过组件库的同事反馈挺不错。',
   'Marketing experience': '营销体验',
   'Designed Customer Stories and product pages': '设计客户案例与产品页面',
   'Translated product benefits into web narratives': '把产品价值转化为网页叙事',
@@ -1344,10 +1430,6 @@ export const larkGlobalTranslations: TranslationMap = {
   'Led the interface component library': '主导界面组件库',
   'Built the brand asset platform with Lark aPaaS': '使用飞书 aPaaS 搭建品牌资产平台',
   'Created SOPs and trained PMM and design teams': '建立 SOP，并培训 PMM 与设计团队',
-  'Ongoing research': '持续研究',
-  'Mapped repeatable work for AI assistance': '梳理适合 AI 辅助的重复工作',
-  'Defined source and review requirements': '明确内容来源与审核要求',
-  'Separated research hypotheses from shipped results': '区分研究假设与已交付成果',
 };
 
 export const mandarinTranslations: TranslationMap = {
@@ -1683,47 +1765,49 @@ export const mandarinTranslations: TranslationMap = {
 
 export const oasisTranslations: TranslationMap = {
   ...common,
+  "The core question": "核心问题",
+  "Research approach and three-layer architecture": "研究思路与三层架构",
+  "Sensing: activity recognition and timing": "感知层｜活动识别与起止时间",
+  "Understanding: heart rate response and personal baselines": "理解层｜心率响应与个人基线",
+  "Caring: how the AI assistant offers advice": "关心层｜AI 助手如何给出建议",
+  "Product design and prototype development": "产品设计与原型开发",
+  "Research findings and next steps": "研究结论与下一步",
+  "How did I perform today, and how hard was this exercise for me compared with usual? If something stands out, can AI suggest what to change without waiting for me to ask?": "今天这段运动，我的表现和身体负荷跟平时比怎么样？如果有值得注意的变化，AI 能不能主动告诉我，接下来可以怎么调整？",
+  "In the demo, my heart rate on a 15-minute lunchtime walk was 9 bpm higher than usual at the same cadence. To make sense of that difference, the app needs to know when I was walking and which past walks are comparable.": "以演示里的午间快走为例。走了 15 分钟，步频和平时差不多，心率却比平时高了 9 次/分钟。要解释这个差异，应用得先识别出我在哪段时间快走，再找到过去可以拿来比较的记录。",
+  "What did I do, and when?": "我做了什么运动？从什么时候开始，到什么时候结束？",
+  "How did this walk compare with my usual walks?": "和过去同类运动相比，这次有什么不同？",
+  "What should the assistant tell me or ask me?": "哪些变化值得提醒？还需要向我确认什么？",
+  "How I processed the watch data": "手表数据的处理流程",
+  "Data input": "数据输入",
+  "Preprocessing": "数据预处理",
+  "Feature extraction": "特征提取",
+  "Activity recognition": "活动识别",
+  "Output": "结果输出",
+  "Read motion and heart rate records from the watch.": "读取手表记录的手腕运动信号和心率。",
+  "Prepare the FIT records for analysis.": "将 FIT 文件中的记录整理成可分析的时序数据。",
+  "Extract motion features using statistics or a pretrained model.": "用统计方法或预训练模型提取运动特征。",
+  "Identify the activity and detect its start and end.": "判断运动类型，定位开始和停止的时间。",
+  "Pass the activity type and timestamps to the next layer.": "把运动类型和起止时间传给理解层。",
+  "View the first-round results and calibration chart": "查看第一轮识别结果与步行校准图",
+  "View the heart rate prediction and recovery experiments": "查看心率预测与恢复分析实验",
+  "I used the start and end of each walk to separate heart rate during exercise from recovery after stopping. To assess the effort, I needed a reference from the same person doing similar activities.": "我以每段快走的起止时间为界，分别分析运动中的心率反应和停下后的恢复过程。要判断这次的负荷是否比平时大，还得和这个人过去的同类运动做比较。",
+  "Which records count towards a baseline?": "哪些记录可以用来建立个人基线？",
+  "In the demo, the assistant considers sleep and temperature alongside the walk. A single reading can’t tell me whether a short night or the heat made the walk feel harder.": "在演示中，助手会把前一晚的睡眠、当天的气温和快走记录放在一起看。仅凭一次心率变化，还无法确定今天走起来更累是因为没睡够，还是天气太热。",
+  "I designed the agent to use the comparison from the previous layer. Its harness controls which tools it can call, checks the numbers in its reply and asks for confirmation before saving a memory.": "我让 AI 助手根据理解层的比较结果回答问题。围绕 Agent，我设计了一套运行机制（Harness），限定它能调用的工具，核对回复中的数字，并在写入记忆前请用户确认。",
+  "What the assistant remembers": "哪些信息可以记下来",
+  "I designed the Today screen in Figma, built the interface in Flutter Web and connected it to the assistant through FastAPI. The demo uses sample records in the same format as the experiment output.": "我在 Figma 里设计了 Today 首页，用 Flutter Web 实现交互界面，再通过 FastAPI 接入 AI 助手。原型使用样例数据，记录格式与实验输出一致。",
+  "A one-minute calibration walk improved activity recognition for new participants in this small sample. For heart rate two minutes after a walk, the models showed no clear improvement over personal history. I’d bring calibration and recovery analysis into the prototype before testing when the assistant should speak up.": "在这组小样本里，一分钟步行校准改善了对新参与者的活动识别。预测快走结束两分钟后的心率时，模型没有稳定地超过个人历史记录。下一步，我想把个人校准和恢复分析接入原型，再通过用户测试判断助手什么时候适合主动开口。",
   "PolyU Doctor of AI": "香港理工大学人工智能博士",
-  "Sep – Nov 2026": "2026 年 9–11 月",
-  "Product concept, UX/UI, data collection, ML experiments, agent service, Flutter front end, deployment": "产品构思、交互与界面、数据采集、机器学习实验、Agent 服务、Flutter 前端、部署",
   "Oasis H+ introduction film": "Oasis H+ 介绍片",
   "Play the Oasis H+ introduction film": "播放 Oasis H+ 介绍片",
   "Watch the film": "观看介绍片",
   "Watch on YouTube": "在 YouTube 观看",
   "Try the live demo": "试用在线演示",
-  "Runs in the browser on demo data. The first reply can take up to a minute.": "在浏览器里运行，使用演示数据。首次回答可能要等一分钟。",
-  "0 of 37": "0 / 37",
-  "The problem": "问题",
-  "Two questions a watch can't answer": "手表回答不了的两个问题",
-  "One day on the wrist": "手腕上的一天",
-  "Heart rate across one day, with a gap while the watch was off and a peak at the brisk walk": "一天的心率：没戴手表时有一段空白，快走时出现高峰",
-  "Short night": "短睡眠",
-  "Five hours of sleep": "只睡了五个小时",
-  "Watch not worn": "没戴手表",
-  "A gap in the record": "记录里的一段空白",
-  "Brisk walk": "快走",
-  "Heart rate climbs, then falls": "心率升上去，再落回来",
-  "Evening": "晚上",
-  "All of it is on record": "这些全都记下来了",
-  "Open the app, and two questions still have no answer": "打开 App，还是有两个问题没有答案",
-  "How does today compare with my normal?": "今天和我的平时比，怎么样？",
-  "What should I change next?": "接下来我该怎么调整？",
   "The idea": "思路",
   "Research": "研究",
   "Round 1": "第一轮",
-  "Walk, run, daily activity": "步行、跑步、日常活动",
-  "Round 2": "第二轮",
-  "Normal walk against brisk walk": "正常走对快走",
   "A later day": "换一天",
-  "27 of 29 normal-walk windows called brisk": "29 个正常步行窗口有 27 个被判成快走",
   "A new person": "新用户",
-  "Without, then with": "不校准 → 校准",
-  "The first minute of normal walking in each recording sets that session’s zero point.": "每次记录开头一分钟的正常步行，定下这次记录的零点。",
-  "Heart rate after the stop: about 4 percent of the walk's effect is left at two minutes": "停止后的心率：两分钟时，这次步行的影响只剩约 4%",
-  "Median τ across 20 reliable fits": "20 段可靠拟合的 τ 中位数",
-  "No model was significantly better than the person's own history at predicting heart rate two minutes after a walk.": "预测运动后两分钟的心率，没有一个模型显著优于这个人自己的历史。",
-  "By then about 4% of the walk's effect is left, so the app compares every reading with the person's own history.": "那时这次步行的影响只剩约 4%，所以 App 里的每个读数都和这个人自己的历史比。",
-  "See the numbers behind this": "查看背后的数字",
   "Round 1 method": "第一轮方法",
   "Accuracy": "准确率",
   "Statistical features + random forest": "统计特征 + 随机森林",
@@ -1735,19 +1819,9 @@ export const oasisTranslations: TranslationMap = {
   "Recognition results against the number of labelled windows per class, with and without the calibration walk": "有无校准步行时，识别结果随每类带标签窗口数的变化",
   "Recognition with (solid) and without (dashed) the calibration walk.": "识别结果：实线有校准步行，虚线没有。",
   "Cross-day reliability of recovery measures, τ and HRR60 against the heart-rate rise, and τ from automatic against logged stop points": "各恢复指标的跨天信度、τ 和 HRR60 与心率上升的关系，以及自动与记录停止点算出的 τ",
-  "Cross-day ICC: τ 0.79, from four people. τ barely moves with how hard the walk was.": "跨天 ICC：τ 为 0.79，只来自四个人。τ 几乎不随这次走得多猛而变。",
   "Product": "产品",
-  "No model was significantly better than the person's own history": "没有模型显著优于这个人自己的历史",
-  "Time without the watch stays on the timeline": "没戴手表的时段留在时间轴上",
-  "A day in the demo: after a five-hour night, a brisk walk at noon.": "演示里的一天：前一晚只睡了五个小时，中午快走一次。",
-  "Heart rate on this walk is 9 bpm above usual.": "这次快走心率比平时高 9 bpm。",
-  "The recovery curve sits on top of the usual one.": "恢复曲线和平时的叠在一起。",
-  "How the reading was computed, and how good the data was.": "读数怎么算的，数据质量怎么样。",
-  "Links the harder walk to short sleep and 31 °C heat, then proposes saving the short night.": "把更吃力和短睡眠、31 °C 高温联系起来，提议保存这段短睡眠。",
-  "A lighter week for the trip, to accept, edit or reject.": "为出差排一周更轻的计划，可以接受、修改或拒绝。",
-  "How one question runs": "一个问题怎么跑完",
+  "The timeline shows when you weren’t wearing your device": "时间轴上会标出未佩戴设备的时段",
   "You ask": "你提问",
-  "“I only slept five hours. Should I still do a brisk walk today?”": "「我昨晚只睡了五个小时，今天还适合快走吗？」",
   "Safety check": "安全检查",
   "Chest pain or dizziness pauses the analysis and shows a seek-care card.": "提到胸痛或头晕就暂停分析，显示就医提示。",
   "Router": "路由",
@@ -1755,10 +1829,8 @@ export const oasisTranslations: TranslationMap = {
   "Tools": "工具",
   "Each agent may use only its own list, drawn from eleven tools.": "每个 Agent 只能用自己名单上的工具，一共十一个。",
   "Evidence check": "证据检查",
-  "A sentence with a number found in neither the tool results nor your message is removed.": "句子里的数字在工具结果和你的原话里都找不到，整句删掉。",
   "You confirm": "你确认",
   "Answers carry evidence tags. Anything to save arrives as a card.": "回答带证据标签。要保存的内容都以卡片出现。",
-  "Stays local": "留在本地",
   "Raw sensor signals": "原始传感器信号",
   "Beat-to-beat intervals": "逐拍间期",
   "Full history": "完整历史",
@@ -1767,15 +1839,12 @@ export const oasisTranslations: TranslationMap = {
   "Your message": "你的消息",
   "A context summary": "一份上下文摘要",
   "This turn’s tool results": "本轮的工具结果",
-  "Two gaps stay open: free text typed in cloud mode still leaves the device, and computing on the phone is a design plan that currently runs in a local Core service.": "还有两个缺口：云端模式下用户自由输入的文字仍会离开设备；在手机上计算是设计方案，目前在本地的 Core 服务里算。",
-  "The run log, idempotency, audit trail and versioned memory are adapted from an agent runtime I designed in an earlier industry project.": "运行记录、幂等、审计和记忆版本链，改编自我在之前一个行业项目里设计的 Agent 运行框架。",
   "Ask Advisor why today's walk felt harder.": "问问 Advisor：今天为什么走得更累？",
   "The prototype runs on demo data and answers through a live model. If the model call fails, the same tools answer from an offline engine.": "原型使用演示数据，由真实模型回答。模型调用失败时，同一套工具改由离线引擎回答。",
   "Open the live demo": "打开在线演示",
   "Flutter Web on Vercel": "Flutter Web 部署在 Vercel",
   "FastAPI on Render": "FastAPI 部署在 Render",
   "Offline fallback engine": "离线回退引擎",
-  "Advisor checks four sources, then answers": "Advisor 先查四个来源，再回答",
   "Live-model runs on seeded demo data": "种子演示数据上的真实模型实测",
   "Sleep compared with usual": "睡眠和平时比",
   "Step count, asked in Chinese": "用中文问步数",
@@ -1783,22 +1852,14 @@ export const oasisTranslations: TranslationMap = {
   "4 tools, 3 requests, about US$0.0038": "4 个工具、3 次请求，约 0.0038 美元",
   "I fixed the recognition output as a JSON contract first, so mock data and real results share one interface. AI coding assistants wrote the preprocessing and Round 3 analysis code under my direction; I set the questions, splits and reliability criteria, and checked the runs against local results.": "我先把识别输出定成 JSON 契约，模拟数据和真实结果共用一套接口。预处理和第三轮分析代码由 AI 编程助手在我的指导下编写；问题、划分和信度标准由我定，运行结果我和本地结果核对过。",
   "Reflection": "复盘",
-  "What v1 got wrong": "v1 做错了什么",
-  "Three scores with nothing behind them.": "三个分数没有任何依据。",
-  "Wrist motion can recognise activity on new people": "手腕动作能在新的人身上识别活动",
   "Holds": "成立",
-  "Five participants; 0.853 for new users with calibration": "五位参与者；校准后新用户 0.853",
   "τ reflects the person and is stable across days": "τ 反映个人，跨天稳定",
   "Partly": "部分成立",
   "ICC 0.79, four people, wide interval": "ICC 0.79，只有四人，区间宽",
   "Motion features make two-minute forecasts better": "运动特征能让两分钟预测更准",
-  "Does not hold": "不成立",
-  "None of 37 models was significantly better than personal history; the design changed": "37 个模型都没有显著优于个人历史；设计据此改变",
   "The agent answers from evidence and asks before saving": "Agent 按证据回答，保存前先问",
   "Holds in tests": "测试中成立",
   "21 tests and live-model runs; user value not yet studied": "21 个测试和真实模型实测；用户价值还没研究",
-  "Raw data stays on the phone": "原始数据留在手机上",
-  "Requests carry only summaries; on-phone computation is a plan": "请求只含摘要；手机端计算还是方案",
   "My role": "我的角色",
   "Product and design": "产品与设计",
   "Research and data": "研究与数据",
@@ -1816,23 +1877,15 @@ export const oasisTranslations: TranslationMap = {
   "Flutter web front end": "Flutter 网页前端",
   "Deployment on Vercel and Render": "Vercel 和 Render 部署",
   "Integration with qwen3.7-plus": "接入 qwen3.7-plus",
-  "Three rules I built it on": "我做它时守的三条原则",
   "Learn your normal first": "先学会你的常态",
   "Leave the last word to you": "最后的判断留给你",
-  "Memories, corrections and plans arrive as drafts": "记忆、纠正和计划都以草稿出现",
   "Rule 01": "原则 01",
   "Rule 02": "原则 02",
   "Rule 03": "原则 03",
-  "What you did": "你做了什么",
-  "How you recover": "你怎么恢复",
   "In the app": "落到 App 里",
-  "Every walk is compared with your usual": "每次步行都和你的平时比",
-  "Walk Effort on Today reads +9 bpm against a dashed line at “0 = your usual”, drawn from your last 13 walks.": "Today 上的 Walk Effort 显示 +9 bpm，参照是一条「0 = your usual」虚线，取自你最近 13 次步行。",
   "Walk Effort against your usual, then a rating after the walk": "Walk Effort 和你的平时比，走完再打个分",
-  "The first 7 days are for learning": "前 7 天用来学习",
   "Day 3 of 7: the Recovery card says “No comparison yet”.": "第 3 / 7 天：Recovery 卡写着「No comparison yet」。",
   "The timeline marks the gap as “Not worn”.": "时间线把这段空白标成「Not worn」。",
-  "The agent can only draft. What a walk meant, what to remember and what to do next stay your call.": "Agent 只能起草。一次步行意味着什么、要记住什么、下一步做什么，都由你定。",
   "It asks whether a pattern matches how you feel": "它会问这条规律是否符合你的感受",
   "Heat makes walks harder: Yes, Not really, or Not sure.": "天热时走路更吃力：是、不太是、不确定。",
   "A short night is saved only after you confirm it": "一段短睡眠，你确认后才保存",
@@ -1840,62 +1893,125 @@ export const oasisTranslations: TranslationMap = {
   "A lighter trip week to accept, edit or decline": "出差那周的轻量计划，可以接受、修改或拒绝",
   "Review asks “Trip next week. Want an easier plan?” The draft waits for Accept, Edit or Decline.": "Review 先问「Trip next week. Want an easier plan?」，草稿要等你选 Accept、Edit 或 Decline。",
   "In use": "使用",
-  "One day with Oasis H+": "和 Oasis H+ 过一天",
-  "Measured against its own three rules, v1 falls short in four places. I'm rebuilding these in v2.": "拿 v1 和它自己的三条原则对照，有四处没做到，正在 v2 里重做。",
   "Breaks rule 02": "违反原则 02",
   "Breaks rule 01": "违反原则 01",
   "Energy, Vitality and Defense on Today are demo numbers with no algorithm.": "Today 上的 Energy、Vitality、Defense 是演示数字，背后没有算法。",
   "How strong the evidence is": "证据有多强",
   "Limits: five participants and 24 bouts, wrist optical heart rate with no chest-strap reference, and demo data in the interface.": "局限：只有 5 个人、24 段快走；心率来自手腕光学传感器，没有胸带对照；界面里是演示数据。",
   "Next": "下一步",
-  "The question v1 left me with": "v1 留给我的问题",
-  "Rule 02 decides whether the assistant should speak. It does not decide how. On a low-recovery morning, these two replies start very different conversations.": "原则 02 决定助手该不该开口，没有决定怎么开口。同样是恢复偏低的早上，这两句话会开启完全不同的对话。",
   "Directs": "直接建议",
   "Asks": "先问",
-  "Take it easy today.": "今天减少训练量。",
-  "Your recovery is different from usual. How do you feel?": "今天的恢复状态和往常不同，你感觉怎么样？",
-  "The second leaves room for your own reading of the day. It could also feel like one more task to someone who only wants to know whether to train.": "第二句给你留出了自己理解这一天的空间。可对一个只想知道今天能不能练的人来说，它也可能是又一项要回答的任务。",
-  "When should an assistant answer, and when should it ask, while leaving you free to take the answer and go? That is the question I'm taking into v2.": "助手什么时候该直接回答，什么时候该先问，同时又让你随时可以拿了答案就走？这是我带进 v2 的问题。",
   "Research prototype · CMS6001 and COMP6710, PolyU Doctor of AI": "研究原型 · CMS6001 与 COMP6710，香港理工大学人工智能博士",
-  "Oasis H+ is a research prototype I designed and built: an AI health assistant that learns your normal from a smartwatch, says only what the data supports, and leaves the last word to you.": "Oasis H+ 是我设计并搭建的研究原型：一个 AI 健康助手。它先从智能手表的数据里学会你的常态，只说数据支持的话，最后的判断留给你。",
-  "The introduction film, three minutes.": "介绍片，三分钟。",
-  "Wearable apps have started answering these questions with AI coaches. Their answers can decide what your day meant before you have had a say.": "可穿戴 App 已经开始用 AI 教练回答这两个问题。只是它的回答，可能在你开口之前，就替你定下了这一天意味着什么。",
-  "I wanted an assistant that waits until it knows your normal, and asks before it decides what a day meant.": "我想做的助手，要等学会你的常态再开口；判断一天意味着什么之前，先问你。",
-  "A reading means something only next to your own history.": "一个读数，只有放在你自己的历史旁边才有意义。",
-  "78% of the variation in recovery speed is between people": "恢复速度的差异，78% 来自人与人之间",
-  "Sensing and understanding layers": "感知层和理解层",
   "Say only what the data supports": "只说数据支持的话",
-  "No comparison until there is enough history. Every claim links to its data.": "历史数据不够就不比较。每个结论都链接到它的数据。",
-  "A walk is compared only after 5 similar walks": "同类步行满 5 次才开始比较",
-  "Understanding layer and agent": "理解层和 Agent",
-  "It asks how things felt, and saves nothing you haven't confirmed.": "它会问你感觉如何；你没确认的，一样也不存。",
-  "Agent and memory": "Agent 和记忆",
-  "To judge a walk, the assistant needs two things: what you did, and how your heart usually recovers. I collected three rounds of data with a Garmin smartwatch: 5 people, 12 sessions, 24 brisk walks.": "评判一次步行，助手要先知道两件事：你做了什么，你的心率平时怎么恢复。我用 Garmin 智能手表采了三轮数据：5 个人、12 次记录、24 段快走。",
-  "As the test got harder": "测试越来越难",
-  "Random forest, macro-F1. The 98% was real, but the test was easy: three people and three very different activities.": "随机森林，macro-F1。98% 是真实结果，只是测试太容易：三个人，三种差别很大的活动。",
-  "With a one-minute calibration walk": "加上一分钟校准步行",
-  "After a brisk walk, heart rate falls along a curve. Its time constant, τ, depends mostly on the person and barely on how hard the walk was.": "快走之后，心率沿一条曲线回落。曲线的时间常数 τ 主要取决于这个人，和这次走得多吃力关系不大。",
-  "of the variation in τ is between people": "τ 的差异来自人与人之间",
-  "Each reading shows how it was worked out": "每个读数都说明它是怎么算出来的",
   "Why this reading: what it was compared with, the data quality and the method.": "Why this reading：和什么比、数据质量如何、用的什么方法。",
-  "Until there is enough history, the assistant makes no comparison. When it does make a claim, it shows where the claim came from.": "历史数据攒够之前，助手不做比较。它下的每个结论，都标明出处。",
   "When it holds back": "什么时候它不开口",
   "similar walks before a walk is compared with your usual": "次同类步行之后，才拿这次步行和你的平时比",
   "nights before sleep is compared with your usual": "晚之后，才比较你的睡眠",
   "similar events before it reports a pattern": "次同类事件之后，才报告规律",
   "Below these numbers, the agent says in one sentence that there isn't enough data yet.": "没到这些数，Agent 只用一句话说明数据还不够。",
-  "If a walk was logged as a run, you can correct it. The fix is saved as a new version marked “You reported”, and the original stays on record.": "一段步行被记成了跑步，你可以改过来。改动存为新版本，标注「You reported」，原记录保留。",
-  "What leaves your phone": "哪些数据会离开手机",
-  "Recovery shows bpm, not τ.": "Recovery 显示的是 bpm，不是 τ。",
-  "The research found that τ describes the person and must change 1.75 times to count. The app uses neither yet.": "研究发现，描述这个人的是 τ，而且变化超过 1.75 倍才算数。这两点 App 都还没用上。",
-  "The calibration walk never reached the app.": "校准步行没有进到 App 里。",
   "Nothing in the app asks for the one-minute walk.": "App 里没有任何地方让你先走一分钟。",
   "Breaks rule 03": "违反原则 03",
-  "Your answer isn't saved.": "你的回答没有存下来。",
   "“Does this match how you feel?” shows a thank-you and saves nothing, so it cannot change the next reading.": "点完「Does this match how you feel?」只弹出一句感谢，什么也不存，下一次读数也就不会因此改变。",
   "Asking first helps people read their own day": "先问，能帮人读懂自己的一天",
   "Not tested": "未验证",
   "No user study yet. This is the v2 question.": "还没有用户研究。这是 v2 要回答的问题。",
+  "Sep - Nov 2026": "2026 年 9 月至 11 月",
+  "Product design, wearable data collection, ML experiments and app development": "产品设计、可穿戴数据采集、机器学习实验与应用开发",
+  "Python, FastAPI, qwen3.7-plus, Flutter Web and Figma": "Python、FastAPI、qwen3.7-plus、Flutter Web 和 Figma",
+  "Uses sample data. The first AI reply may take a minute.": "使用演示数据。首次回复可能需要一分钟。",
+  "The reading": "这次快走",
+  "At the same cadence, heart rate was 9 bpm higher than usual during the walk.": "这次快走时，心率比相同步频下的平常水平高了 9 次/分钟。",
+  "The comparison": "和哪几次比？",
+  "The app shows the 12 walks behind the comparison. Heart rate was available for 98% of this walk.": "点开读数，可以看到用来比较的 12 次步行。这次步行有 98% 的时间记录到了心率。",
+  "The conversation": "问问助手",
+  "Advisor suggests two possibilities: a short night and the heat. This reading alone cannot tell us the cause.": "助手提到两个可能的原因：昨晚睡得少，今天又热。只看这次读数，没法确定是哪一个。",
+  "Demo data · 12:35 pm": "演示数据 · 中午 12:35",
+  "Select a step to see the corresponding screen.": "点击上面的步骤，查看对应界面。",
+  "In this demo, you slept for 5 hours and 10 minutes. At noon you went for a 15-minute walk in 31 °C heat.": "演示里，昨晚你睡了 5 小时 10 分钟。中午气温 31°C，你出门快走了 15 分钟。",
+  "Prototype": "研究原型",
+  "Inside the live demo": "原型是怎么跑起来的",
+  "Today screen with the demo walk and a short night of sleep": "Today 界面里的午间快走和前一晚的睡眠",
+  "Could I predict heart rate two minutes after a walk?": "快走结束两分钟后，心率会降到多少？",
+  "Personal history alone": "只参考个人历史",
+  "Ridge regression with watch-derived activity data": "加入手表活动信息的岭回归模型",
+  "Mean absolute error at two minutes. Lower is better. The sample was too small to establish a reliable difference.": "这里比较的是停下两分钟后的心率平均绝对误差，越低越好。样本有限，还无法确认两者有稳定差异。",
+  "I collected wrist motion and heart rate data with a Garmin watch across three rounds. The final analysis covered 5 people, 12 sessions and 24 brisk walks.": "我用 Garmin 手表做了三轮采集，记录手腕运动和心率。最终分析涵盖 5 位参与者、12 次记录和 24 段快走。",
+  "Explore the activity and recovery experiments": "展开查看动作识别与心率恢复实验",
+  "How well did the watch recognise a walk?": "手表能分清普通步行和快走吗？",
+  "I ran 37 comparisons across three test setups. The reference was personal history for later sessions and seated heart rate for a new person. No model clearly beat its reference at two minutes.": "三种测试条件下一共做了 37 项比较。预测已有记录者的心率时，参照是个人历史；换成新参与者时，参照是静坐心率。在两分钟这个时间点，未观察到明确优于相应参照的结果。",
+  "For daily mean τ, the cross-day ICC was 0.79 in four people (95% CI: 0.18 to 0.98).": "4 位参与者的日均 τ 跨日组内相关系数为 0.79，95% 置信区间为 0.18 至 0.98。",
+  "New participants: macro-F1 0.645 without calibration, 0.825 after a one-minute walk, 0.853 with five extra labelled windows per class.": "留一人测试的宏平均 F1：未校准为 0.645，步行校准后为 0.825，再给每类补 5 个标注窗口后为 0.853。",
+  "Activity recognition for new participants": "新参与者的动作识别",
+  "Pilot result": "初步结果",
+  "No clear gain": "未见明确改善",
+  "The rolling test included 12 walks from four people.": "滚动跨日测试涵盖 4 人的 12 段快走。",
+  "I estimated τ offline. The prototype does not compare it with a personal baseline.": "我只在线下实验中估算了 τ。原型没有把它和个人基线做比较。",
+  "Recovery still uses bpm.": "恢复卡仍以心率差值显示。",
+  "What the AI model receives": "哪些信息会发给模型",
+  "Excluded from the model request": "不放入模型请求",
+  "On-device processing": "手机端计算",
+  "The demo uses sample data. On-device processing is still a design goal.": "演示使用样例数据，手机端计算还在设计阶段。",
+  "In cloud mode, the text you type goes to the model. The prototype runs calculations in a Core service, not on the phone.": "云端模式下，你输入的文字会发给模型。目前由 Core 服务完成计算，尚未在手机上运行。",
+  "When you mention a short night, Advisor drafts a note. You can change it or dismiss it before it becomes a memory.": "你提到昨晚没睡够时，助手会先拟一条记录。保存为记忆之前，你可以修改或取消。",
+  "You can correct a walk logged as a run. The app keeps the original and marks the new version “You reported”. It does not recalculate the reading yet.": "如果步行被记成跑步，你可以纠正。原记录会保留，修订版标为「You reported」。目前改完还不会重新计算读数。",
+  "I set a minimum history for each comparison. If a reading looks surprising, you can check which records the app used.": "我给不同的比较设了最低数据量。读数出乎意料时，用户可以查看这次比较用了哪些记录。",
+  "“Why did today’s walk feel harder?”": "「今天走起来怎么更累了？」",
+  "How Advisor handles the question": "助手如何处理这个问题",
+  "Should the assistant ask first?": "AI 什么时候该先问？",
+  "A new user’s first week": "新用户的第一周",
+  "Check a reading": "核对读数",
+  "Sensing": "感知层",
+  "Understanding": "理解层",
+  "Caring": "关心层",
+  "Within 3 seconds": "误差不超过 3 秒",
+  "Over 3 seconds off": "误差超过 3 秒",
+  "Missed": "未检出",
+  "21 of 24 stops detected": "24 次停止，识别出 21 次",
+  "2 false detections": "另有 2 次误报",
+  "Without calibration": "不校准",
+  "After 60 seconds of walking": "正常走 60 秒校准",
+  "Calibration + 5 labels per class": "校准后每类再加 5 个标注窗口",
+  "Activity recognition · Macro-F1": "活动识别 · 宏平均 F1",
+  "Random forest. The dots use the full 0 to 1 scale. The last condition requires additional human labels.": "随机森林，圆点位置对应 0 至 1 的完整量程。最后一项需要额外的人工标注。",
+  "What counts as a brisk walk?": "走多快，才算快走？",
+  "I tried to identify the start and end of each activity from wrist motion. One participant’s brisk pace, 105 steps a minute, was an ordinary walk for others. My detector missed both times this person stopped.": "我试着根据手腕的运动信号，判断参与者在做什么、什么时候开始、什么时候停下。有位参与者快走时每分钟走 105 步，落在其他人普通步行的步频范围里。这个人两次停下，系统都没识别出来。",
+  "A missed stop means I don’t know when to start measuring recovery. That small error can follow a reading all the way into a conversation.": "如果连什么时候停下都不知道，就没法判断该从哪一秒开始算恢复。到了助手开口的时候，这个误差可能已经变成一句听起来很肯定的建议。",
+  "When the walk ends, a second clock starts": "人停下了，心率还在往下走",
+  "I could fit a recovery curve to 20 of the 24 walks. The time constant, τ, tells me how quickly the heart rate falls. The median was 38 seconds.": "24 次快走里，有 20 次能拟合出恢复曲线。我用时间常数 τ 描述心率回落的快慢。这组数据的中位数是 38 秒。",
+  "In the first round I tested a simpler task: walking, running or background activity. These scores use different labels from the calibration test above.": "第一轮只区分步行、跑步和背景活动。下面这组结果和上面的步行校准实验使用不同的分类标准。",
+  "What I’d change before a user study": "试用之前，我想先改的四件事",
+  "Remove placeholder scores.": "撤下没有计算依据的分数。",
+  "Add the calibration walk.": "把步行校准放进原型。",
+  "Feedback goes nowhere.": "让反馈真正影响下一次回答。",
+  "While looking at WHOOP, Oura and Garmin, I kept thinking about the moment a reading turns into advice. What if the assistant settles on an explanation before I’ve had a chance to say how I feel?": "研究 WHOOP、Oura 和 Garmin 时，我一直在想，从读数变成建议的那一刻，AI 会不会在我还没说出自己感受之前，就替我定下了这一天的意义？",
+  "Cut back on training today.": "今天减少训练量。",
+  "Your recovery looks different today. How do you feel?": "今日恢复状态与往常不同，你感觉怎么样？",
+  "If I just want a quick answer, another question feels like work. I’d like to test both openings with the same reading, letting people ask for a direct answer or leave at any point. I’d look at what they understood, how much control they felt and how much effort it took.": "如果我只想知道今天能不能训练，多回答一个问题可能都是负担。我想用同一条读数测试这两种开场，允许用户随时要求直接回答，或就此结束对话。除了看他们怎样理解读数，我还想知道他们有多少自主感，对话费不费劲。",
+  "When should AI speak up, and when should it leave room for you to make sense of your own day?": "AI 什么时候该主动开口？什么时候该留点空间，让人自己理解这一天？",
+  "How a walk becomes a conversation": "一次快走，如何变成一段对话",
+  "A filter removes sentences with numbers missing from both the message and tool results.": "如果某句话里的数字既不在你的消息中，也不在工具返回的结果中，过滤器会去掉这句话。",
+  "I adapted the run log and versioned memory from an agent framework I designed for an earlier industry project. The number check catches invented figures, but it can’t tell if the explanation is right.": "运行日志和记忆版本管理沿用了我在之前一个行业项目里设计的框架。数字检查能拦下一些没有来源的数字，但不能判断解释是否正确。",
+  "How I built and tested the demo": "原型的实现与测试",
+  "Same cadence. Why was my heart rate higher?": "步频没变，今天的心率怎么更高了？",
+  "My wearable already tracks my steps, heart rate and sleep. What I’d like AI to do is make sense of those records, spot patterns I’ve missed and offer advice without waiting for me to ask.": "现在的智能穿戴设备已经能记录我的步数、心率和睡眠。随着 AI 技术的发展，我更期待的是，AI 能真正读懂这些数据，从中发现我自己没注意到的规律，主动给我一些建议。",
+  "Take my usual 15-minute walk after lunch. I’m walking at about the same cadence, but today it feels harder. Is this walk putting more strain on my body than usual? Should I adjust my next workout?": "比如，同样是午饭后快走 15 分钟，步频也差不多，今天走起来却更累。这次运动给身体带来的负荷比平时大吗？接下来的运动安排需要调整吗？",
+  "I wanted to research those questions and build an app myself. I wanted it to use data synced from my wearable to identify each activity, work out when it started and ended, and compare my performance and exertion with my own baseline. If something changed enough to warrant attention, the AI could suggest what to adjust.": "我想围绕这些问题做一项研究，并亲手把它做成一款应用。我希望它能从智能穿戴设备同步的数据中，自动识别我做了什么运动、每段运动从什么时候开始、到什么时候结束，再把这次的运动表现和身体负荷与我自己的日常水平进行比较。当出现值得注意的变化时，AI 能主动告诉我可以怎么调整。",
+  "That’s why I designed and built Oasis H+.": "这就是我设计和开发 Oasis H+ 的起点。",
+  "I started with a small dataset and a question: could a pretrained model recognise a brisk walk from wrist motion with only a few labelled examples? To compare how quickly my heart rate recovered after each walk, I also needed to pinpoint the moment I stopped.": "我从小样本条件下的活动识别入手，研究在标注数据有限的情况下，能否借助预训练模型，从手腕动作中识别出一段快走。要进一步比较每次快走后心率恢复得快不快，还得准确识别我在哪一刻停了下来。",
+  "That led me to design the app in three layers.": "沿着这条思路，我把应用分成了三层：",
+  "identifies the activity and when it starts and stops.": "识别运动类型和起止时间；",
+  "compares my heart rate during exercise and recovery afterwards with my personal baseline. It looks for recurring patterns alongside factors such as how much I slept the night before and the temperature that day.": "把运动中的心率反应和结束后的恢复情况与个人基线做比较，结合前一晚的睡眠、当天的气温等信息，寻找反复出现的规律；",
+  "is where the AI assistant uses those clues to decide when to offer advice and when to ask how I feel first.": "由 AI 助手根据这些线索，判断什么时候适合主动给出建议，什么时候应该先问问我的感受。",
+  "I ran three rounds of smartwatch data collection and experiments to test activity recognition and heart rate recovery analysis in the first two layers. I then designed and built an interactive prototype using sample data to show how the assistant could help me explore why one lunchtime walk felt harder and what I might change next time.": "我用智能手表做了三轮数据采集和实验，测试前两层的活动识别和心率恢复分析方法。随后，我设计并开发了一个交互原型，用样例数据演示 AI 助手如何围绕一次午间快走，和我一起分析今天为什么更累、接下来可以怎么调整。",
+  "I built the pipeline from the watch recordings up. With a small dataset, I tested whether a pretrained model called HART could recognise activities from wrist movement. I then used walk boundaries to study heart rate recovery. For the demo, I built an assistant that reads sample records in the same format.": "我从手表的原始记录开始，自己搭起了整套数据处理流程。样本有限，我先用预训练模型 HART 做活动识别，再根据快走的起止时间，分析停下后心率是怎么恢复的。最后我做了一个能读懂这类记录的 AI 助手，演示用的是相同格式的样例数据。",
+  "Identify the activity and when it starts and stops from wrist motion.": "从手腕的动作里识别活动类型，标出开始和结束的时间。",
+  "Compare heart rate during a walk and recovery afterwards with the person’s own history.": "分别看走路时的心率和停下后的恢复速度，和这个人过去的表现比较。",
+  "Decide what the assistant can explain, what to ask and when to stop.": "助手能解释到哪一步？什么时候该问一句，什么时候该停下？",
+  "In this small sample, differences between people accounted for 78% of the variation in τ. Before asking if a walk was too much for someone, I needed to know how quickly they usually recover.": "在这组小样本里，τ 的差异有 78% 来自人与人之间。想判断这次快走对一个人来说是否负荷过大，我得先知道他平常恢复得多快。",
+  "Why I kept the +9 bpm reading": "为什么首页留下了 +9 bpm",
+  "I tried predicting heart rate two minutes after a walk. In 12 walks from four people, adding movement data didn’t reliably improve on personal history.": "我试过预测快走结束两分钟后的心率。在 4 个人的 12 次快走里，加入运动数据后，模型的预测没有稳定地超过只看个人历史的结果。",
+  "So I went back to the question at lunchtime. At the same cadence, how much higher was my heart rate today? The app shows +9 bpm and lets me check the 12 walks behind it. Whether I pushed too hard is still an open question.": "于是我回到午休时的那个问题：步频差不多，今天的心率高了多少？我能在首页看到 +9 bpm，也能点开作为参照的 12 次快走。至于今天是不是走得太勉强，还得听听我自己的感受。",
+  "Carl Rogers’ writing on listening made me rethink the first sentence. Imagine waking up to a low recovery score. Which of these would you want to hear?": "读到卡尔·罗杰斯谈如何倾听，我重新想了想助手开口的第一句话。假如你一早醒来，看到恢复评分偏低，你希望它怎么说？",
 };
 
 export const bauhiniaMindTranslations: TranslationMap = {

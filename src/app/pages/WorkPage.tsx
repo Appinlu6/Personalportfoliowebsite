@@ -22,7 +22,7 @@ export function WorkPage() {
           variants={fadeUp}
           transition={{ duration: 0.42, ease: 'easeOut' }}
         >
-          {isCN ? '精选项目' : 'Selected Work'}
+          {isCN ? '所有项目' : 'All Projects'}
         </motion.h1>
         <motion.p
           className="text-muted-foreground mb-6 max-w-2xl md:mb-12"

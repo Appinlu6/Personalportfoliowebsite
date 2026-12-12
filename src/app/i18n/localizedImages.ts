@@ -21,6 +21,8 @@ export const cnImages: Record<string, string> = {
   '/smart-hospital/mindmap-en.webp': '/cn/smart-hospital/mindmap.webp',
   '/smart-hospital/scale-path-en.webp': '/cn/smart-hospital/scale-path.webp',
   '/smart-hospital/layout-en.webp': '/cn/smart-hospital/layout.webp',
+  '/lark/publishing-en.webp': '/cn/lark/publishing.webp',
+  '/lark/shared-library-en.webp': '/cn/lark/shared-library.webp',
 };
 
 export function useLocalizedImage(src: string) {

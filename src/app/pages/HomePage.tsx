@@ -38,7 +38,7 @@ export function HomePage() {
               className="font-['Work_Sans'] font-semibold text-left tracking-[-0.01em]"
               style={{ fontSize: '1.5rem', color: '#111111' }}
             >
-              {isCN ? '项目' : 'Projects'}
+              {isCN ? '精选项目' : 'Selected Projects'}
             </h2>
           </div>
           <ProjectGrid columns={3} animated={false} />

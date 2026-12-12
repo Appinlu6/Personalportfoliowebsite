@@ -205,7 +205,7 @@ export function ProjectDetailPage() {
       style={projectTheme}
     >
       <Suspense fallback={<CaseStudyLoading />}>
-        <ProjectSectionNavigator />
+        <ProjectSectionNavigator headingSelector={isOasisHPlus ? 'h2[data-chapter]' : undefined} />
         <ImageZoomProvider>{content}</ImageZoomProvider>
       </Suspense>
     </div>
@@ -237,18 +237,12 @@ function CaseStudyLoading() {
 function BauhiniaMind() {
   return (
     <LocalizedContent translations={bauhiniaMindTranslations}>
-      <article
-      className="relative overflow-hidden py-20"
-      style={{
-        background:
-          'radial-gradient(circle at 92% 8%, rgba(201, 43, 46, 0.18), transparent 24rem), radial-gradient(circle at 3% 72%, rgba(255, 255, 255, 0.55), transparent 22rem), linear-gradient(135deg, var(--bm-paper-soft) 0%, var(--bm-paper) 55%, #FBE5DE 100%)',
-      }}
-    >
+      <article className="relative overflow-hidden bg-bm-paper-soft py-20">
       <div className="pointer-events-none absolute right-[-16rem] top-[-9rem] z-0 h-[24rem] w-[32rem] rotate-[-10deg] rounded-[6rem] bg-[var(--bm-red)] opacity-55 shadow-[0_28px_50px_rgba(122,16,35,0.16)]" />
       <div className="pointer-events-none absolute right-[-7rem] top-[11rem] z-0 hidden h-64 w-80 rounded-full bg-[#F1B996]/55 md:block" />
 
       <motion.div
-        className="relative z-10 page-container"
+        className="relative z-10 page-container md:max-w-[1320px] md:px-10 lg:px-12"
         initial="hidden"
         animate="visible"
         variants={stagger}
@@ -1006,7 +1000,7 @@ function BauhiniaMind() {
               </div>
               </div>
             </div>
-            <div className="overflow-hidden rounded-[0.625rem] bg-white/70">
+            <div className="mx-auto w-full max-w-4xl overflow-hidden rounded-[0.625rem] bg-white/70 md:w-4/5">
               <img
                 src="/design-process.webp"
                 alt="Bauhinia-Mind design process diagram"
@@ -1035,7 +1029,7 @@ function BauhiniaMind() {
                   core capability to be tested at the moment it becomes meaningful.
                 </p>
               </div>
-              <div className="mt-4 overflow-hidden rounded-[0.625rem] bg-white/70">
+              <div className="mx-auto mt-4 w-full max-w-4xl overflow-hidden rounded-[0.625rem] bg-white/70 md:w-4/5">
                 <PrototypeJourneyInteractive />
               </div>
             </div>
