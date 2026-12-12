@@ -40,6 +40,16 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: 'oasis-hplus',
+    title: 'Oasis H+',
+    year: '2026 Sep – Nov',
+    description:
+      'An AI health assistant I designed and built, from three rounds of wrist-data experiments to a deployed agent that compares each walk with your own normal.',
+    tags: ['AI Product Design', 'Agent Framework Design', 'Analysis', 'Healthcare'],
+    featured: false,
+    image: '/oasis-hplus/cover.webp',
+  },
+  {
     slug: 'bauhinia-mind',
     title: 'Bauhinia-Mind',
     year: '2026 Jan – Apr',

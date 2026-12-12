@@ -28,6 +28,10 @@ const cardFadeUp = {
 };
 
 const projectCopyCN: Record<string, { title: string; year: string }> = {
+  'oasis-hplus': {
+    title: 'Oasis H+',
+    year: '2026 年 9 月 – 11 月',
+  },
   'bauhinia-mind': {
     title: '紫荆心智',
     year: '2026 年 1 月 – 4 月',

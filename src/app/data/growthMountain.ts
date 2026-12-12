@@ -446,6 +446,22 @@ const allProjects: Project[] = [
     skillIds: ['iot-data', 'har', 'fine-tuning', 'model-eval', 'agent-framework'],
   },
   {
+    id: 'oasis-hplus',
+    label: 'Oasis H+',
+    labelCN: 'Oasis H+',
+    roleId: 'polyu-phd',
+    anchor: 2026.85,
+    line: 'data',
+    title: 'Oasis H+ · AI Health Assistant',
+    titleCN: 'Oasis H+ · AI 健康助手',
+    period: 'Sep – Nov 2026',
+    periodCN: '2026 年 9–11 月',
+    summary: 'From three rounds of wrist-data experiments to a deployed agent that compares each walk with your own normal and saves nothing until you confirm it.',
+    summaryCN: '从三轮手腕数据实验，到一个上线的 Agent：每次步行都和你自己的常态比较，你确认之前什么都不存。',
+    skillIds: ['ai-product', 'agent-framework', 'har', 'iot-data', 'model-eval', 'ai-safety'],
+    caseStudySlug: 'oasis-hplus',
+  },
+  {
     id: 'phd-research',
     label: 'Doctoral Research',
     labelCN: '博士研究',
@@ -465,7 +481,7 @@ const allProjects: Project[] = [
 /** Ordered ridge of each main line, bottom to top. Growth & Business ends at Yi'an, where the business side meets AI health. */
 const allRidges: Record<MountainLineId, string[]> = {
   human: ['healthcare-service-design', 'bauhinia-mind', 'phd-research'],
-  data: ['smart-hospital', 'smart-marathon', 'micision', 'mandarin', 'before-evening', 'multimodal-har', 'phd-research'],
+  data: ['smart-hospital', 'smart-marathon', 'micision', 'mandarin', 'before-evening', 'multimodal-har', 'oasis-hplus', 'phd-research'],
   growth: ['marketing-cloud', 'lark', 'chillttoo-products', 'chillttoo-community', 'multimodal-har'],
 };
 
@@ -482,6 +498,20 @@ const allStoryLinks: StoryLink[] = [
     skillId: 'iot-data',
     note: 'I once tuned wristband sampling and alert rules on site. Now I use LLMs to read those sensor signals.',
     noteCN: '当年在现场调手环的采集频率和预警规则，现在用大模型读懂这些传感器信号。',
+  },
+  {
+    from: 'smart-marathon',
+    to: 'oasis-hplus',
+    skillId: 'iot-data',
+    note: 'In Smart Marathon, wristband data fed a live command room. In Oasis H+, wrist data became the research itself.',
+    noteCN: '智慧马拉松里，手环数据实时送进指挥中心；到了 Oasis H+，手腕数据本身成了研究对象。',
+  },
+  {
+    from: 'bauhinia-mind',
+    to: 'oasis-hplus',
+    skillId: 'ai-product',
+    note: 'Bauhinia-Mind gave an AI companion memory. Oasis H+ makes every memory wait for the user to confirm it.',
+    noteCN: '紫荆心智让 AI 伙伴有了记忆；Oasis H+ 让每一条记忆都要等用户确认。',
   },
   {
     from: 'smart-hospital',

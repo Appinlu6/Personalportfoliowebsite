@@ -28,6 +28,9 @@ const LarkGlobalMarketing = lazy(() =>
 const CBS5504Mandarin = lazy(() =>
   import('../case-studies/CBS5504Mandarin').then((module) => ({ default: module.CBS5504Mandarin })),
 );
+const OasisHPlus = lazy(() =>
+  import('../case-studies/OasisHPlus').then((module) => ({ default: module.OasisHPlus })),
+);
 
 const caseStudies: Record<string, ReactNode> = {
   'bauhinia-mind': <BauhiniaMind />,
@@ -37,6 +40,7 @@ const caseStudies: Record<string, ReactNode> = {
   'tencent-medical-cloud-o2o': <HealthcareServiceDesign />,
   'lark-global-marketing-website': <LarkGlobalMarketing />,
   'cbs5504-mandarin-cultural-evolution': <CBS5504Mandarin />,
+  'oasis-hplus': <OasisHPlus />,
 };
 
 const fadeUp = {
@@ -118,6 +122,7 @@ export function ProjectDetailPage() {
   const isHealthcareServiceDesign = slug === 'tencent-medical-cloud-o2o';
   const isLarkGlobalMarketing = slug === 'lark-global-marketing-website';
   const isCBS5504Mandarin = slug === 'cbs5504-mandarin-cultural-evolution';
+  const isOasisHPlus = slug === 'oasis-hplus';
 
   const projectTheme = isBeforeEvening
     ? ({
@@ -155,6 +160,12 @@ export function ProjectDetailPage() {
                   '--project-muted': '#6b584d',
                   '--project-nav-surface': 'rgba(247, 244, 239, 0.92)',
                 } as CSSProperties)
+              : isOasisHPlus
+                ? ({
+                    '--project-accent': '#f2994a',
+                    '--project-muted': '#a89e93',
+                    '--project-nav-surface': 'rgba(26, 24, 22, 0.92)',
+                  } as CSSProperties)
         : undefined;
 
   if (externalUrl) return <ExternalProjectRedirect url={externalUrl} />;
@@ -187,6 +198,8 @@ export function ProjectDetailPage() {
                   ? 'bg-[#f3f6ff]'
                   : isCBS5504Mandarin
                     ? 'bg-[#f7f4ef]'
+                    : isOasisHPlus
+                      ? 'bg-[#121110]'
               : ''
       }`}
       style={projectTheme}
