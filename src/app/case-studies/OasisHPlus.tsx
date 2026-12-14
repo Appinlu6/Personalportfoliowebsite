@@ -7,6 +7,8 @@ import { useLanguage } from '../context/LanguageContext';
 import { oasisTranslations } from '../i18n/caseStudyTranslations';
 import { CaseStudyThread, MainLineTag } from '../components/CaseStudyThread';
 
+import { SensingPipeline } from './SensingPipeline';
+import { SensingTrials } from './SensingTrials';
 import { OasisRecoveryCurve } from './OasisRecoveryCurve';
 
 const SLUG = 'oasis-hplus';
@@ -48,30 +50,22 @@ const metadata = [
 const layers = [
   {
     id: 'oh-rule-1',
-    question: 'What did I do, and when?',
-    copy: 'Identify the activity and when it starts and stops from wrist motion.',
     layer: 'Sensing',
+    question: 'What activity did I do, and when did it start and end?',
+    copy: 'Identify the activity from wrist movement and mark its start and end times.',
   },
   {
     id: 'oh-rule-2',
-    question: 'How did this walk compare with my usual walks?',
-    copy: 'Compare heart rate during a walk and recovery afterwards with the person’s own history.',
     layer: 'Understanding',
+    question: 'How did I perform compared with past sessions, and what was different this time?',
+    copy: 'From the moment exercise stops, measure the heart rate response and recovery rate. Compare both with the personal baseline already established from past sessions of the same activity to see how recovery differs from usual.',
   },
   {
     id: 'oh-rule-3',
-    question: 'What should the assistant tell me or ask me?',
-    copy: "Decide what the assistant can explain, what to ask and when to stop.",
     layer: 'Caring',
+    question: 'When should the agent offer advice, and what advice fits the user’s current situation?',
+    copy: 'The agent considers how this workout differs from the personal baseline, recent changes in the user’s life and how they felt to decide whether to reach out. If it needs more context, it asks about the user’s experience first. When the evidence supports a change, it explains why and suggests what to adjust next time.',
   },
-];
-
-const sensingSteps = [
-  { title: 'Data input', copy: 'Read motion and heart rate records from the watch.' },
-  { title: 'Preprocessing', copy: 'Prepare the FIT records for analysis.' },
-  { title: 'Feature extraction', copy: 'Extract motion features using statistics or a pretrained model.' },
-  { title: 'Activity recognition', copy: 'Identify the activity and detect its start and end.' },
-  { title: 'Output', copy: 'Pass the activity type and timestamps to the next layer.' },
 ];
 
 type StoryCard = { title: string; caption: string; image?: string; clip?: string };
@@ -136,15 +130,6 @@ const walkSteps = [
   },
 ];
 
-const methods = [
-  { name: 'Statistical features + random forest', acc: '98.07%', f1: '97.96%' },
-  { name: 'Gemini 2.5 Flash, zero-shot', acc: '74.03%', f1: '72.70%' },
-  { name: 'Gemini 2.5 Flash, six examples', acc: '91.16%', f1: '90.68%' },
-  { name: 'Frozen HART + classifier', acc: '93.37%', f1: '92.29%' },
-  { name: 'HART + random forest', acc: '99.17%', f1: '99.03%' },
-  { name: 'Frozen MOMENT + classifier', acc: '83.98%', f1: '83.38%' },
-];
-
 const liveRuns = [
   { time: '16.4 s', question: 'Sleep compared with usual' },
   { time: '9.1 s', question: 'Step count, asked in Chinese' },
@@ -156,12 +141,12 @@ const deployment = ['Flutter Web on Vercel', 'FastAPI on Render', 'qwen3.7-plus'
 const v1Problems = [
   { area: 'Product and design', title: 'Remove placeholder scores.', copy: 'Energy, Vitality and Defense on Today are demo numbers with no algorithm.' },
   { area: 'Understanding', title: 'Recovery still uses bpm.', copy: 'I estimated τ offline. The prototype does not compare it with a personal baseline.' },
-  { area: 'Sensing', title: 'Add the calibration walk.', copy: 'Nothing in the app asks for the one-minute walk.' },
+  { area: 'Sensing', title: 'Add the calibration walk.', copy: 'Nothing in the app asks for the 60-second walk.' },
   { area: 'Caring', title: "Feedback goes nowhere.", copy: '“Does this match how you feel?” shows a thank-you and saves nothing, so it cannot change the next reading.' },
 ];
 
 const claims = [
-  { claim: 'Activity recognition for new participants', verdict: 'Pilot result', tone: 'yes', evidence: 'New participants: macro-F1 0.645 without calibration, 0.825 after a one-minute walk, 0.853 with five extra labelled windows per class.' },
+  { claim: 'Activity recognition for new participants', verdict: 'Pilot result', tone: 'yes', evidence: 'New participants: macro-F1 0.645 without calibration, 0.825 after a 60-second walk, 0.853 with five extra labelled windows per class.' },
   { claim: 'τ reflects the person and is stable across days', verdict: 'Partly', tone: 'part', evidence: 'ICC 0.79, four people, wide interval' },
   { claim: 'Motion features make two-minute forecasts better', verdict: 'No clear gain', tone: 'no', evidence: 'The rolling test included 12 walks from four people.' },
   { claim: 'The agent answers from evidence and asks before saving', verdict: 'Holds in tests', tone: 'yes', evidence: '21 tests and live-model runs; user value not yet studied' },
@@ -176,7 +161,7 @@ const contributions = [
   },
   {
     title: 'Research and data',
-    items: ['Collection protocol for three rounds', 'FIT preprocessing', 'Recognition experiments, leakage audit and calibration walk', 'Recovery analysis with τ, and forecasting'],
+    items: ['Two rounds of data collection and three rounds of experiments', 'FIT preprocessing', 'Recognition experiments, leakage audit and calibration walk', 'Recovery analysis with τ, and forecasting'],
   },
   {
     title: 'Engineering',
@@ -191,9 +176,7 @@ const verdictTone: Record<string, string> = {
   none: 'text-[var(--oh-faint)]',
 };
 
-const th = 'pb-3 pr-5 text-left text-[0.8125rem] font-medium text-[var(--oh-faint)]';
-const td = 'py-3 pr-5 align-top';
-const section = 'border-t border-[var(--oh-line)] py-12 md:py-16';
+const section = 'border-t border-[var(--oh-line)] py-14 md:py-20';
 const well = 'rounded-xl bg-[var(--oh-surface)]';
 const body = 'text-pretty text-[1.0625rem] leading-[1.65] text-[var(--oh-muted)]';
 const small = 'text-pretty text-sm leading-6 text-[var(--oh-muted)]';
@@ -341,69 +324,6 @@ function WalkThrough() {
   );
 }
 
-/** Group by timing error, with unmatched detections outside the denominator. */
-function StopPlot() {
-  const tr = useTr();
-  const stops = [
-    { count: 16, title: 'Within 3 seconds', color: 'bg-[var(--oh-teal)]' },
-    { count: 5, title: 'Over 3 seconds off', color: 'bg-[var(--oh-accent)]' },
-    { count: 3, title: 'Missed', color: 'border border-dashed border-[var(--oh-faint)]' },
-  ];
-  return (
-    <figure className={`p-6 md:p-9 ${well}`}>
-      <figcaption className="flex flex-wrap items-baseline justify-between gap-2">
-        <span className="text-2xl font-medium text-[var(--oh-text)]">{tr('21 of 24 stops detected')}</span>
-        <span className={caption}>{tr('2 false detections')}</span>
-      </figcaption>
-      <div aria-hidden="true" className="my-8 grid grid-cols-12 gap-x-2 gap-y-3 sm:gap-3">
-        {stops.flatMap(row => Array.from({ length: row.count }, (_, i) =>
-          <span key={row.title+i} className={`aspect-square w-full rounded-full ${row.color}`} />
-        ))}
-      </div>
-      <dl className="space-y-2">
-        {stops.map(row => (
-          <div key={row.title} className="flex justify-between gap-2 border-t border-[var(--oh-line-strong)] pt-2 text-sm">
-            <dt className="flex items-center gap-3 text-[var(--oh-muted)]"><span className={`size-2.5 rounded-full ${row.color}`} />{tr(row.title)}</dt>
-            <dd className="font-medium tabular-nums">{row.count}</dd>
-          </div>
-        ))}
-      </dl>
-    </figure>
-  );
-}
-
-function CalibrationPlot() {
-  const tr = useTr();
-  const [newPerson, setNewPerson] = useState(true);
-  const values = newPerson ? [0.645, 0.825, 0.853] : [0.774, 0.830, 0.840];
-  const conditions = ['Without calibration', 'After 60 seconds of walking', 'Calibration + 5 labels per class'];
-  return (
-    <figure className={`p-5 md:p-8 ${well}`}>
-      <figcaption className="flex flex-wrap items-center justify-between gap-4">
-        <span className="font-medium">{tr('Activity recognition · Macro-F1')}</span>
-        <div className="flex gap-1 rounded-lg bg-[var(--oh-bg)] p-1">
-          {['A new person', 'A later day'].map((label, index) =>
-            <button type="button" key={label} onClick={() => setNewPerson(index === 0)} aria-pressed={newPerson === (index === 0)}
-              className="cursor-pointer rounded-md px-3 py-2 text-sm text-[var(--oh-muted)] aria-pressed:bg-[var(--oh-raise)] aria-pressed:text-[var(--oh-text)]">{tr(label)}</button>
-          )}
-        </div>
-      </figcaption>
-      <div className="mt-8 space-y-7" aria-live="polite">
-        {conditions.map((label, index) => (
-          <div key={label} className="grid grid-cols-[1fr_auto] items-center gap-x-5 gap-y-2 md:grid-cols-[15rem_1fr_4rem]">
-            <span className={small}>{tr(label)}</span>
-            <span aria-hidden="true" className="relative col-span-2 row-start-2 h-px bg-[var(--oh-line-strong)] md:col-span-1 md:row-start-auto">
-              <span className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--oh-teal)]" style={{ left: values[index]*100+'%' }} />
-            </span>
-            <span className="text-right font-medium tabular-nums">{values[index].toFixed(3)}</span>
-          </div>
-        ))}
-      </div>
-      <p className={`mt-8 ${caption}`}>{tr('Random forest. The dots use the full 0 to 1 scale. The last condition requires additional human labels.')}</p>
-    </figure>
-  );
-}
-
 /** A question passing through the agent. */
 function AgentFlow() {
   const tr = useTr();
@@ -531,7 +451,7 @@ export function OasisHPlus() {
               <p>
                 That led me to design the app in three layers. <strong>Sensing</strong> identifies the activity and when it starts and stops. <strong>Understanding</strong> compares my heart rate during exercise and recovery afterwards with my personal baseline. It looks for recurring patterns alongside factors such as how much I slept the night before and the temperature that day. <strong>Caring</strong> is where the AI assistant uses those clues to decide when to offer advice and when to ask how I feel first.
               </p>
-              <p>I ran three rounds of smartwatch data collection and experiments to test activity recognition and heart rate recovery analysis in the first two layers. I then designed and built an interactive prototype using sample data to show how the assistant could help me explore why one lunchtime walk felt harder and what I might change next time.</p>
+              <p>I collected smartwatch data in two rounds and ran three rounds of experiments to test activity recognition and heart rate recovery analysis in the first two layers. I then designed and built an interactive prototype using sample data to show how the assistant could help me explore why one lunchtime walk felt harder and what I might change next time.</p>
             </div>
 
             <div className="mt-7 grid gap-5 md:mt-9 lg:grid-cols-12 lg:gap-10">
@@ -574,107 +494,101 @@ export function OasisHPlus() {
 
           <section className={section}>
             <SectionHeading id="oh-question">The core question</SectionHeading>
-            <p className={h3}>How did I perform today, and how hard was this exercise for me compared with usual? If something stands out, can AI suggest what to change without waiting for me to ask?</p>
-            <p className={`mt-4 ${body}`}>In the demo, my heart rate on a 15-minute lunchtime walk was 9 bpm higher than usual at the same cadence. To make sense of that difference, the app needs to know when I was walking and which past walks are comparable.</p>
+            <div className={`space-y-5 md:space-y-6 ${body}`}>
+              <p>While researching health apps, I noticed a contradiction. Many apps with AI were quick to offer advice based on my health data. But to find out how a workout compared with my usual routine, I often had to know what to ask first. And before I had a chance to say how I felt, the AI might already have drawn its own conclusions.</p>
+              <p>
+                I saw a similar tension in a study of WHOOP Coach. Over two weeks, researchers followed 36 participants through diaries, interviews and chat logs. Some were willing to share details of their lives and expected specific answers grounded in their own records. When the first reply offered generic advice or repeated numbers they had already seen, some stopped there. The researchers also found that the Coach sometimes assumed people were following training or recovery plans they had never chosen.
+                <a
+                  href="https://research.chalmers.se/publication/548305/file/548305_Fulltext.pdf#page=21"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 flex w-fit items-center gap-1 text-sm text-[var(--oh-accent)] underline underline-offset-4 hover:text-[var(--oh-text)] focus-visible:outline-[var(--oh-accent)]"
+                >
+                  Give and Take, sections 4.3 and 5.1
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              </p>
+              <p className="text-lg font-medium leading-relaxed text-[var(--oh-text)] md:text-[1.1875rem]">
+                That made me reconsider a question: Where should an AI health assistant take the initiative, and which judgments should it leave to the user?
+              </p>
+              <p>If my watch already knows when I started exercising, how long I exercised and how my heart rate changed, I want the assistant to use that information. It could find comparable workouts and point out patterns I might have missed. I want to be able to say how tired I felt that day, what was going on in my life and what I think mattered. I also want room to disagree with the assistant.</p>
+              <p>Drawing on Carl Rogers’ humanistic approach to psychology, I wanted to put understanding, acceptance and honesty into practice in these conversations. My hypothesis is that an assistant could help people recognize their own patterns more accurately by pointing out changes supported by the data, being open about its uncertainties and listening to their accounts. Could they then decide together when advice would help and what would fit the situation?</p>
+            </div>
           </section>
 
           <section className={section}>
             <SectionHeading id="oh-architecture">Research approach and three-layer architecture</SectionHeading>
-            <p className={`mb-10 ${body}`}>
-              I built the pipeline from the watch recordings up. With a small dataset, I tested whether a pretrained model called HART could recognise activities from wrist movement. I then used walk boundaries to study heart rate recovery. For the demo, I built an assistant that reads sample records in the same format.
-            </p>
-            <ol className="grid gap-6 md:grid-cols-3 md:gap-0">
-              {layers.map((item, index) => (
-                <li key={item.id}>
-                  <a href={`#${item.id}`} className="group block h-full focus-visible:outline-[var(--oh-accent)]">
-                    <span className="flex items-center gap-3 text-sm font-medium text-[var(--oh-accent)]">
-                      <span>{item.layer}</span>
-                      <span className="h-px grow bg-[var(--oh-line-strong)]" />
-                      {index < 2 && <ArrowDown size={15} className="mr-3 -rotate-90" aria-hidden="true" />}
-                    </span>
-                    <span className="mt-4 block pr-6 text-pretty text-xl font-medium tracking-tight md:text-2xl">{item.question}</span>
-                    <span className={`mt-2 block pr-8 ${small}`}>{item.copy}</span>
-                    <span className="mt-4 flex items-center gap-2 text-sm text-[var(--oh-faint)] group-hover:text-[var(--oh-accent)]">
-                      {isCN ? '查看第' : 'Chapter '}{index + 3}{isCN ? '章' : ''}<ArrowDown size={14} aria-hidden="true" />
-                    </span>
-                  </a>
+            <div className={`space-y-4 ${body}`}>
+              <p>I worked backwards from the moment the agent was about to speak. Before deciding what to tell someone, what changes could it spot in the data it already had? Could it look for connections with recent events in their life? For example, on days when their heart rate took longer than usual to recover after exercise, had they also slept less the night before?</p>
+              <p>To assess how someone performed and how demanding the workout was, the system first needs to identify the activity and its start and end times from the watch data. From the moment the person stops, it can track how their heart rate recovers and compare that pattern with past sessions of the same activity under similar conditions. I wanted the agent to check its interpretation against how easy or hard the workout actually felt to the person and adjust it accordingly. That led me to divide the app into three layers.</p>
+            </div>
+
+            <ol className="mt-14 grid auto-rows-fr gap-y-14 md:mt-20 md:gap-y-20">
+              {layers.map(({ id, layer, question, copy }, index) => (
+                <li key={id} className="relative text-[1.625rem] md:text-[clamp(1.875rem,2.5vw,2.25rem)]">
+                  {index < layers.length - 1 && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-[1.5em] top-full mt-3 h-8 w-px bg-[var(--oh-accent)]/50 md:mt-4 md:h-12 lg:-bottom-16 lg:top-[1.75em] lg:mt-0 lg:h-auto"
+                    />
+                  )}
+                  <div className="grid grid-cols-[1fr_auto] items-start gap-x-4 gap-y-3 lg:grid-cols-[auto_1fr_auto] lg:gap-x-8">
+                    <h3 className={`text-[length:inherit] font-medium leading-[1.25] tracking-[-0.025em] text-[var(--oh-accent)] ${isCN ? 'lg:w-36' : 'lg:w-[7.5em]'}`}>
+                      {layer}
+                    </h3>
+                    <div className="col-span-full row-start-2 space-y-2 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:pt-1">
+                      <p className="text-balance text-lg font-medium !leading-[1.5] md:text-[1.3125rem]">{question}</p>
+                      <p className="text-pretty text-base leading-relaxed text-[var(--oh-muted)]">{copy}</p>
+                    </div>
+                    <a
+                      href={`#${id}`}
+                      className="col-start-2 row-start-1 mt-1 justify-self-end whitespace-nowrap text-sm text-[var(--oh-muted)] underline decoration-[var(--oh-line-strong)] underline-offset-4 outline-offset-4 transition-colors hover:text-[var(--oh-accent)] hover:decoration-current focus-visible:text-[var(--oh-accent)] focus-visible:outline-[var(--oh-accent)] md:mt-2 lg:col-start-3"
+                    >
+                      {isCN ? `查看第 ${index + 3} 章` : `Chapter ${index + 3}`}
+                    </a>
+                  </div>
                 </li>
               ))}
             </ol>
           </section>
 
           <section className={section}>
-            <SectionHeading
-              id="oh-rule-1"
-              intro="I collected wrist motion and heart rate data with a Garmin watch across three rounds. The final analysis covered 5 people, 12 sessions and 24 brisk walks."
-            >
-              Sensing: activity recognition and timing
-            </SectionHeading>
-            <h3 className={h3}>How I processed the watch data</h3>
-            <ol className="mb-12 mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-              {sensingSteps.map((step, index) => (
-                <li key={step.title} className="border-t border-[var(--oh-line-strong)] pt-4">
-                  <h4 className="flex items-baseline gap-2 font-medium">
-                    <span className="text-sm tabular-nums text-[var(--oh-accent)]">0{index + 1}</span>
-                    {step.title}
-                  </h4>
-                  <p className={`mt-2 ${small}`}>{step.copy}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="mb-12 grid items-center gap-8 lg:grid-cols-[5fr_6fr] lg:gap-16">
-              <div className="space-y-4">
-                <h3 className={h3}>What counts as a brisk walk?</h3>
-                <p className={body}>I tried to identify the start and end of each activity from wrist motion. One participant’s brisk pace, 105 steps a minute, was an ordinary walk for others. My detector missed both times this person stopped.</p>
-                <p className={body}>A missed stop means I don’t know when to start measuring recovery. That small error can follow a reading all the way into a conversation.</p>
-              </div>
-              <StopPlot />
+            <SectionHeading id="oh-rule-1">Sensing: activity recognition and timing</SectionHeading>
+            <div className={`mb-7 space-y-4 md:mb-10 ${body}`}>
+              <p>To analyse heart rate recovery after exercise, I first needed to pinpoint when the person stopped. My goal was to use six axes of motion data from the watch’s accelerometer and gyroscope to identify the activity and determine as precisely as possible when it started and ended.</p>
+              <p>I designed the data collection protocol and built a dataset by labelling each activity and marking its start and end times. I then built and tested the full pipeline, from reading and preprocessing the signals to extracting features and classifying each activity.</p>
             </div>
-            <h3 className={`mb-6 ${h3}`}>How well did the watch recognise a walk?</h3>
-            <CalibrationPlot />
-            <details className="group mt-8 rounded-xl border border-[var(--oh-line-strong)] md:mt-10">
-              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-sm font-medium text-[var(--oh-text)] [&::-webkit-details-marker]:hidden">
-                View the first-round results and calibration chart
-                <ArrowDown size={16} strokeWidth={1.8} className="shrink-0 text-[var(--oh-muted)] transition-transform duration-200 group-open:rotate-180" />
-              </summary>
-              <div className="space-y-6 border-t border-[var(--oh-line)] p-4 md:p-8">
-                <p className={small}>In the first round I tested a simpler task: walking, running or background activity. These scores use different labels from the calibration test above.</p>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-[0.75rem] sm:text-sm">
-                    <thead>
-                      <tr className="border-b border-[var(--oh-line-strong)]">
-                        <th className={th}>Round 1 method</th>
-                        <th className={`${th} text-right`}>Accuracy</th>
-                        <th className={`${th} !pr-0 text-right`}>Macro-F1</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[var(--oh-line)]">
-                      {methods.map((row) => (
-                        <tr key={row.name}>
-                          <td className={`${td} text-[var(--oh-text)]`}>{row.name}</td>
-                          <td className={`${td} text-right tabular-nums text-[var(--oh-muted)]`}>{row.acc}</td>
-                          <td className={`${td} !pr-0 text-right tabular-nums text-[var(--oh-muted)]`}>{row.f1}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <figure className="overflow-hidden rounded-lg bg-white">
-                  <img
-                    src={`${IMG}/fig4-3.webp`}
-                    width={2000}
-                    height={912}
-                    alt="Recognition results against the number of labelled windows per class, with and without the calibration walk"
-                    loading="lazy"
-                    decoding="async"
-                    className="block w-full"
-                  />
-                  <figcaption className="bg-[var(--oh-surface)] px-5 py-3 text-pretty text-[0.8125rem] leading-5 text-[var(--oh-muted)]">
-                    Recognition with (solid) and without (dashed) the calibration walk.
-                  </figcaption>
-                </figure>
+            <div className="space-y-14 md:space-y-20">
+              <div>
+                <h3 className={h3}>Data pipeline for activity recognition</h3>
+                <SensingPipeline />
               </div>
-            </details>
+
+              <div>
+                <h3 className={h3}>How I collected and labelled the data</h3>
+                <p className={`mt-4 ${body}`}>I recorded wrist motion and heart rate with a Garmin watch. Two rounds of data collection supported three experiments.</p>
+                <SensingTrials />
+              </div>
+
+              <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-10">
+                <div className="md:col-span-6">
+                  <p className="text-sm text-[var(--oh-faint)]">In the app</p>
+                  <h3 className={`mt-2 ${h3}`}>The event chart in workout details</h3>
+                  <p className={`mt-3 ${body}`}>
+                    The proposed sensing layer combines a random forest and a classifier using HART features to identify the activity. It estimates the start time from consecutive predictions and detects the stop by finding a shift in mean wrist motion.
+                  </p>
+                  <p className={`mt-4 ${body}`}>
+                    In the demo, the brisk walk starts at 12:35. The chart shows the switch from walking to rest at 12:50. That is where the understanding layer begins its analysis of heart rate recovery.
+                  </p>
+                  <p className={`mt-4 ${body}`}>
+                    Users can tap a segment to confirm or correct the activity type. The next step is to let them add missing activities and edit start and end times. Confirmed records could then help check predictions and train future models.
+                  </p>
+                </div>
+                <div className={`flex justify-center px-8 py-8 md:col-span-5 md:col-start-8 ${well}`}>
+                  <PhoneClip src={`${IMG}/clips/brisk-walk.mp4`} label="Brisk Walk details showing the transition from walking to rest at 12:50" className="w-full max-w-[13rem]" />
+                </div>
+              </div>
+            </div>
           </section>
 
           <section className={section}>
@@ -726,6 +640,7 @@ export function OasisHPlus() {
                     For daily mean τ, the cross-day ICC was 0.79 in four people (95% CI: 0.18 to 0.98).
                   </figcaption>
                 </figure>
+                <p className={small}>Panel D compares recovery estimates for 17 brisk walks using two starting points. In the first brisk walk of participant 04’s third session, the automatic stop came 4.5 seconds late. That shifted the estimated recovery time constant (τ) from 34.4 to 63.6 seconds for the same heart rate recording.</p>
               </div>
             </details>
             <div className="mt-16 grid items-center gap-8 md:mt-20 md:grid-cols-12 md:gap-10">
@@ -872,7 +787,7 @@ export function OasisHPlus() {
           <section className={section}>
             <SectionHeading
               id="oh-findings"
-              intro="A one-minute calibration walk improved activity recognition for new participants in this small sample. For heart rate two minutes after a walk, the models showed no clear improvement over personal history. I’d bring calibration and recovery analysis into the prototype before testing when the assistant should speak up."
+              intro="A 60-second calibration walk improved activity recognition for new participants in this small sample. For heart rate two minutes after a walk, the models showed no clear improvement over personal history. I’d bring calibration and recovery analysis into the prototype before testing when the assistant should speak up."
             >
               Research findings and next steps
             </SectionHeading>
